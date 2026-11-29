@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#059669" />
+<title>Aussie Tradie GST, NDIS &amp; Operations App — Free + Pro</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<script src="./pro_license.js"></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-card: #111827;
+    --bg-soft: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-dark: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --blue: #38bdf8;
+    --amber: #f59e0b;
+    --rose: #fb7185;
+    --paper: #ffffff;
+    --ink: #0f172a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.15rem 1rem 3rem 1rem;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem;
+    background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+    border: 1px solid #059669;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .brand p {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+  }
+  .pill-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+  .pill-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+  .pill-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+  .pill-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.38); }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.95rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+  }
+  .card-header h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .kpi {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 0.95rem;
+  }
+  .kpi-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .kpi-val {
+    font-size: 1.38rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-val.accent { color: #34d399; }
+  .kpi-val.blue { color: #38bdf8; }
+  .kpi-val.amber { color: #fbbf24; }
+  .kpi-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.56rem 0.72rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+  }
+  .checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #f8fafc;
+    user-select: none;
+  }
+  .checkbox-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .tab-btn {
+    background: var(--bg-card);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    padding: 0.62rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: #ffffff; }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #022c22;
+    border-color: var(--accent);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .btn {
+    background: var(--accent);
+    color: #022c22;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .btn:hover { background: #34d399; }
+  .btn-secondary {
+    background: var(--bg-soft);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: #334155; }
+  .btn-blue { background: var(--blue); color: #082f49; }
+  .btn-blue:hover { background: #7dd3fc; }
+  .btn-danger { background: rgba(251, 113, 133, 0.18); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.4); }
+  .btn-danger:hover { background: rgba(251, 113, 133, 0.3); }
+  .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.78rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.58rem 0.5rem;
+    text-align: left;
+  }
+  th {
+    background: #0f172a;
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; }
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+  .dropzone {
+    border: 2px dashed #059669;
+    background: rgba(16, 185, 129, 0.06);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .dropzone.dragover {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #34d399;
+  }
+  .dropzone p { margin: 0.35rem 0; color: #cbd5e1; font-size: 0.88rem; }
+  /* Printable white-paper sheets */
+  .paper-preview {
+    background: var(--paper);
+    color: var(--ink);
+    border: 3px solid #059669;
+    border-radius: 12px;
+    padding: 1.65rem;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  }
+  .paper-preview h1, .paper-preview h2, .paper-preview h3 { color: #064e3b; margin-top: 0; }
+  .paper-preview th { background: #f1f5f9; color: #0f172a; border-bottom: 2px solid #cbd5e1; }
+  .paper-preview td { border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+  .paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 3px solid #059669;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .paper-badge {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 0.25rem 0.68rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .paper-eft {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.86rem;
+    margin-top: 1rem;
+  }
+  .flyer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0;
+  }
+  .flyer-tier {
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.85rem;
+    background: #f8fafc;
+  }
+  .flyer-price {
+    float: right;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #059669;
+  }
+  .flyer-promo {
+    background: #ecfdf5;
+    border: 2px dashed #059669;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    color: #064e3b;
+    margin-bottom: 1rem;
+  }
+  .flyer-footer {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 0.9rem;
+  }
+  .template-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .template-card textarea {
+    min-height: 175px;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .toast {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    background: #059669;
+    color: #ffffff;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 9999;
+  }
+  .toast.show { opacity: 1; }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+  code.inline {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 0.12rem 0.36rem;
+    border-radius: 5px;
+    font-size: 0.82rem;
+  }
+
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    html, body { background: #ffffff !important; color: #000000 !important; }
+    .app-shell { max-width: 100%; padding: 0; margin: 0; }
+    .no-print, .topbar, .profile-card, .tabs, #tab-calc, #tab-csv, .outreach-section, .flyer-editor, .invoice-editor, .toast, footer {
+      display: none !important;
+    }
+    .tab-panel { display: none !important; }
+    body[data-print-target="invoice"] #tab-invoice { display: block !important; }
+    body[data-print-target="flyer"] #tab-marketing { display: block !important; }
+    body[data-print-target="invoice"] #printableFlyerSheet { display: none !important; }
+    body[data-print-target="flyer"] #printableInvoiceSheet { display: none !important; }
+    .paper-preview {
+      box-shadow: none !important;
+      border-width: 2px !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+  }
+  @media (max-width: 640px) {
+    .flyer-grid { grid-template-columns: 1fr; }
+  }
+  .pro-tag {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+  }
+  body.is-pro .pro-tag,
+  body.is-pro .pro-upsell-banner,
+  body.is-pro .free-watermark {
+    display: none !important;
+  }
+  .pro-upsell-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #fde68a;
+  }
+  #printableInvoiceSheet {
+    position: relative;
+    overflow: hidden;
+  }
+  .free-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    font-size: 3.1rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: rgba(245, 158, 11, 0.22);
+    transform: rotate(-24deg);
+    z-index: 3;
+    user-select: none;
+  }
+  .template-card.locked textarea {
+    filter: blur(4px);
+    user-select: none;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body data-lcp-prerendered="true" data-print-target="invoice">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Aussie Tradie GST, NDIS &amp; Operations Toolkit v6</h1>
+        <p>100% Offline Single-File Business Suite &bull; Cent-Exact 1/11th GST, 33.3/33.3/33.4 Split, NDIS 04_049_0104_1_1 &amp; Bank CSV Scanner</p>
+      </div>
+      <div class="pill-row">
+        <span class="pill pill-green" id="topGstPill">GST Registered (1/11th)</span>
+        <span class="pill pill-blue" id="topProfilePill">Profile: YOUR BUSINESS NAME</span>
+        <span class="pill pill-amber" id="licenseBadge">FREE EDITION</span>
+        <button class="btn btn-sm" type="button" id="unlockProBtn" style="background:#f59e0b;color:#111827;">&#9889; Unlock Pro (A$29)</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="installPwaBtn" style="display:none;">Install App</button>
+      </div>
+    </header>
+
+    <!-- Above-the-fold pre-rendered KPI snapshot for instant LCP -->
+    <section class="kpi-grid" data-lcp-prerendered="true" aria-label="Live GST and Treasury Snapshot">
+      <div class="kpi">
+        <div class="kpi-label">Active Job / Invoice Gross</div>
+        <div class="kpi-val" id="kpiGross">$165.00</div>
+        <div class="kpi-sub">AUD Gross Charged</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ATO GST Reserve (1/11th)</div>
+        <div class="kpi-val amber" id="kpiGst">$15.00</div>
+        <div class="kpi-sub" id="kpiGstSub">GST Registered (1/11th)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Net Distributable Income</div>
+        <div class="kpi-val accent" id="kpiNet">$150.00</div>
+        <div class="kpi-sub">Ex-GST Working Capital</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">33.3% / 33.3% / 33.4% Split</div>
+        <div class="kpi-val blue" id="kpiSplit">$49.95 / $49.95 / $50.10</div>
+        <div class="kpi-sub">Ops Scale / Draw / Asset Reserve</div>
+      </div>
+    </section>
+
+    <!-- My Business Profile Card (Persisted in localStorage) -->
+    <section class="card profile-card" id="profileSection">
+      <div class="card-header">
+        <h2>My Business Profile (Auto-Saved Locally in Browser)</h2>
+        <div class="btn-row">
+          <button class="btn btn-sm" type="button" id="saveProfileBtn">Save Profile</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="resetProfileBtn">Reset Placeholders</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="profileBusinessName">Business / Trading Name</label>
+          <input type="text" id="profileBusinessName" placeholder="YOUR BUSINESS NAME" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="profileAbn">Australian Business Number (ABN)</label>
+          <input type="text" id="profileAbn" placeholder="00 000 000 000" />
+        </div>
+        <div class="field">
+          <label for="profilePhonePayId">Phone / PayID</label>
+          <input type="text" id="profilePhonePayId" placeholder="0400 000 000" />
+        </div>
+        <div class="field">
+          <label for="profileBsb">Bank BSB</label>
+          <input type="text" id="profileBsb" placeholder="000-000" />
+        </div>
+        <div class="field">
+          <label for="profileAccount">Bank Account Number</label>
+          <input type="text" id="profileAccount" placeholder="000000000" />
+        </div>
+        <div class="field">
+          <label for="profileSuburb">Suburb / State &amp; Postcode</label>
+          <input type="text" id="profileSuburb" placeholder="Your Suburb QLD 4000" />
+        </div>
+        <div class="field">
+          <label for="profileBookingContact">Booking Email or Link (Optional)</label>
+          <input type="text" id="profileBookingContact" placeholder="quotes@yourbusiness.com.au" />
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <label for="profileGstRegistered">ATO GST Registration Status</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="profileGstRegistered" checked />
+            <span>GST Registered (1/11th GST)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs no-print" role="tablist" aria-label="Toolkit Tools">
+      <button class="tab-btn active" type="button" data-tab="tab-calc" data-print="invoice">1. GST &amp; 33/33/33 Calculator (Free)</button>
+      <button class="tab-btn" type="button" data-tab="tab-invoice" data-print="invoice">2. ATO &amp; NDIS Invoice Builder <span class="pro-tag">PRO</span></button>
+      <button class="tab-btn" type="button" data-tab="tab-csv" data-print="invoice">3. Bank CSV GST Scanner <span class="pro-tag">PRO</span></button>
+      <button class="tab-btn" type="button" data-tab="tab-marketing" data-print="flyer">4. A4 Flyer &amp; 6 Outreach Templates <span class="pro-tag">PRO</span></button>
+    </nav>
+
+    <!-- TAB 1: 1/11th GST & 33.3/33.3/33.4 Calculator -->
+    <section class="tab-panel active" id="tab-calc">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Job Quoter &amp; Gross Revenue Input</h2>
+            <span class="pill pill-green" id="calcModeBadge">GST Mode: 1/11th Active</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="calcGrossInput">Gross Invoice / Job Total (AUD)</label>
+              <input type="number" id="calcGrossInput" step="0.01" min="0" value="165.00" />
+            </div>
+            <div class="field">
+              <label for="calcDescInput">Job / Deposit Description</label>
+              <input type="text" id="calcDescInput" value="NDIS Yard & Path Safety Maintenance" />
+            </div>
+          </div>
+          <div style="margin-top:0.85rem;">
+            <div class="muted" style="margin-bottom:0.4rem;">Quick Service Rate Presets:</div>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm preset-gross" type="button" data-amount="90.00" data-desc="Standard Residential Mow & Edge">$90 Standard</button>
+              <button class="btn btn-secondary btn-sm preset-gross" type="button" data-amount="140.00" data-desc="Large Block + Green Waste Tidy">$140 Large</button>
+              <button class="btn btn-secondary btn-sm preset-gross" type="button" data-amount="165.00" data-desc="NDIS Yard & Path Safety (04_049_0104_1_1)">$165 NDIS</button>
+              <button class="btn btn-secondary btn-sm preset-gross" type="button" data-amount="240.00" data-desc="24hr Real Estate Bond-Vacate Reset">$240 Vacate</button>
+              <button class="btn btn-secondary btn-sm preset-gross" type="button" data-amount="380.00" data-desc="Acreage / Heavy Overgrown Clear">$380 Acreage</button>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+          <div class="muted" style="margin-bottom:0.45rem;">Optional Yard Tier Quoter (Populates Gross Above):</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="quoteTier">Yard Size Tier</label>
+              <select id="quoteTier">
+                <option value="90.00">Small (&lt;400m2) — $90</option>
+                <option value="140.00">Medium (400–800m2) — $140</option>
+                <option value="220.00">Large (800–1500m2) — $220</option>
+                <option value="380.00">Acreage (1500m2+) — $380</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quoteCond">Growth Condition</label>
+              <select id="quoteCond">
+                <option value="1.00">Tidy (1.00x)</option>
+                <option value="1.35">Overgrown (1.35x)</option>
+                <option value="1.75">Jungle / Heavy (1.75x)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quoteAddon">Add-On Service</label>
+              <select id="quoteAddon">
+                <option value="0.00">None ($0)</option>
+                <option value="65.00">Green Waste Haul ($65)</option>
+                <option value="120.00">Pressure Wash ($120)</option>
+                <option value="170.00">Full Green + Wash ($170)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:0.85rem;">
+            <button class="btn btn-blue btn-sm" type="button" id="applyQuoteBtn">Apply Yard Quote</button>
+            <button class="btn btn-sm" type="button" id="logSplitBtn">Log to Session Ledger</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Cent-Exact 1/11th GST &amp; 33.3/33.3/33.4 Split</h2>
+            <span class="pill pill-green" id="splitReconcilePill">Reconciled 100.00%</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Bucket / Statutory Line</th><th>Allocation Rule</th><th class="num">Amount (AUD)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Gross Payment Received</strong></td><td>100.0% Total</td><td class="num" id="tblGross">$165.00</td></tr>
+              <tr><td><strong>ATO GST Quarantine</strong></td><td id="tblGstRule">1/11th (GST Registered)</td><td class="num" id="tblGst">$15.00</td></tr>
+              <tr><td><strong>Net Distributable Capital</strong></td><td>Gross &minus; GST</td><td class="num" id="tblNet"><strong>$150.00</strong></td></tr>
+              <tr><td>1. Operating Scale Bucket</td><td>33.3% of Net (Fuel, Tools, Ads)</td><td class="num" id="tblOp">$49.95</td></tr>
+              <tr><td>2. Personal Draw Bucket</td><td>33.3% of Net (Owner Pay)</td><td class="num" id="tblDraw">$49.95</td></tr>
+              <tr><td>3. Asset Reserve Bucket</td><td>33.4% + Remainder Cent (Tax/Growth)</td><td class="num" id="tblRes">$50.10</td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="margin-top:0.75rem;">
+            All rounding uses integer-cent Half-Up math so Operating + Draw + Reserve always equals Net Distributable to the exact cent. Uncheck <strong>GST Registered</strong> in your Business Profile above if your turnover is under $75,000 and you do not charge GST.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Session Treasury Ledger (Saved Locally)</h2>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" type="button" id="exportLedgerBtn">Export Ledger CSV</button>
+            <button class="btn btn-danger btn-sm" type="button" id="clearLedgerBtn">Clear Ledger</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Description</th>
+                <th>GST Mode</th>
+                <th class="num">Gross</th>
+                <th class="num">GST</th>
+                <th class="num">Net</th>
+                <th class="num">Ops (33.3%)</th>
+                <th class="num">Draw (33.3%)</th>
+                <th class="num">Reserve (33.4%)</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody">
+              <tr><td colspan="9" class="muted">No session entries logged yet. Click "Log to Session Ledger" above to record a job split.</td></tr>
+            </tbody>
+            <tfoot id="ledgerFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Printable ATO Tax Invoice + NDIS 04_049_0104_1_1 Builder -->
+    <section class="tab-panel" id="tab-invoice">
+      <div class="pro-upsell-banner no-print" id="invoiceProBanner">
+        <span>&#128274; <strong>Free Interactive Preview:</strong> Pro unlocks clean watermark-free ATO/NDIS PDF printing &amp; ledger logging.</span>
+        <button class="btn btn-sm" type="button" data-open-upgrade="1" style="background:#f59e0b;color:#111827;">Unlock Pro — A$29</button>
+      </div>
+      <div class="card invoice-editor">
+        <div class="card-header">
+          <h2>ATO Tax Invoice &amp; NDIS <code>04_049_0104_1_1</code> Builder</h2>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="printInvoiceBtn">Print / Save PDF</button>
+            <button class="btn btn-blue btn-sm" type="button" id="logInvoiceLedgerBtn">Log Total to Ledger</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="invNumber">Invoice Number</label>
+            <input type="text" id="invNumber" value="INV-2026-0001" />
+          </div>
+          <div class="field">
+            <label for="invDate">Issue Date</label>
+            <input type="date" id="invDate" />
+          </div>
+          <div class="field">
+            <label for="invTerms">Payment Terms</label>
+            <select id="invTerms">
+              <option value="Due on Completion">Due on Completion</option>
+              <option value="Net 7 Days">Net 7 Days</option>
+              <option value="Net 14 Days">Net 14 Days</option>
+              <option value="NDIS Plan Manager Claim (7 Days)">NDIS Plan Manager Claim (7 Days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="invStatus">Invoice Status Badge</label>
+            <select id="invStatus">
+              <option value="TAX INVOICE — DUE">DUE / PAYABLE</option>
+              <option value="PAID IN FULL">PAID IN FULL</option>
+              <option value="NDIS CLAIM SUBMITTED">NDIS CLAIM SUBMITTED</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="invClientName">Client / Billed To Name</label>
+            <input type="text" id="invClientName" value="Plan-Managed Client / Homeowner" />
+          </div>
+          <div class="field">
+            <label for="invClientContact">Client Address or Billing Email</label>
+            <input type="text" id="invClientContact" value="client.billing@example.com.au" />
+          </div>
+        </div>
+
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="invNdisEnabled" checked />
+            <span>Include NDIS Support Item <code>04_049_0104_1_1</code> Details</span>
+          </label>
+          <span class="muted">Toggle off for standard residential or real estate bond-vacate invoices.</span>
+        </div>
+
+        <div class="form-grid" id="ndisFieldsBox" style="margin-top:0.75rem;">
+          <div class="field">
+            <label for="invNdisParticipant">NDIS Participant Name &amp; Number</label>
+            <input type="text" id="invNdisParticipant" placeholder="Participant Name (NDIS # 430000000)" value="Participant Name (NDIS # 430000000)" />
+          </div>
+          <div class="field">
+            <label for="invNdisPlanManager">Plan Manager / Claims Email</label>
+            <input type="text" id="invNdisPlanManager" placeholder="claims@planmanager.com.au" value="claims@planmanager.com.au" />
+          </div>
+          <div class="field">
+            <label for="invNdisItemCode">NDIS Support Item Code</label>
+            <input type="text" id="invNdisItemCode" value="04_049_0104_1_1" />
+          </div>
+          <div class="field">
+            <label for="invNdisCategory">NDIS Support Category / Description</label>
+            <input type="text" id="invNdisCategory" value="Core — Assistance with Daily Life (House and/or Yard Maintenance)" />
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+        <div class="card-header" style="border-bottom:none; margin-bottom:0.4rem; padding-bottom:0;">
+          <h2 style="font-size:0.95rem;">Invoice Line Items</h2>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" type="button" id="addInvLineBtn">+ Add Line Item</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="presetNdisLineBtn">+ Add NDIS Yard Care ($165)</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="presetVacateLineBtn">+ Add Bond Vacate ($240)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:260px;">Description of Service / Supply</th>
+                <th style="width:85px;">Qty</th>
+                <th style="width:130px;">Unit Price (AUD)</th>
+                <th class="num" style="width:110px;">GST (1/11th)</th>
+                <th class="num" style="width:120px;">Line Total</th>
+                <th style="width:65px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="invLineEditorBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Printable ATO / NDIS Invoice Preview Sheet -->
+      <article class="paper-preview" id="printableInvoiceSheet">
+        <div class="free-watermark" id="invoiceFreeWatermark">FREE PREVIEW</div>
+        <div class="paper-header">
+          <div>
+            <h1 id="prevInvTitle" style="margin-bottom:0.2rem;">TAX INVOICE</h1>
+            <div style="font-weight:800; font-size:1.05rem;" id="prevSupName">[YOUR BUSINESS NAME]</div>
+            <div style="font-size:0.86rem; color:#334155;">
+              <strong>ABN:</strong> <span id="prevSupAbn">[YOUR ABN]</span> &bull;
+              <strong>Phone / PayID:</strong> <span id="prevSupPhone">[YOUR PHONE / PAYID]</span><br />
+              <strong>Location:</strong> <span id="prevSupSuburb">[YOUR SUBURB / STATE]</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <span class="paper-badge" id="prevInvStatus">TAX INVOICE — DUE</span>
+            <div style="font-size:0.86rem; color:#334155; margin-top:0.45rem;">
+              <strong>Invoice #:</strong> <code id="prevInvNum">INV-2026-0001</code><br />
+              <strong>Issued:</strong> <span id="prevInvDate">2026-08-31</span><br />
+              <strong>Terms:</strong> <span id="prevInvTerms">Due on Completion</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:0.9rem; font-size:0.88rem;">
+          <div>
+            <strong>Billed To:</strong> <span id="prevClientName">Plan-Managed Client / Homeowner</span><br />
+            <span id="prevClientContact" style="color:#475569;">client.billing@example.com.au</span>
+          </div>
+          <div id="prevNdisBlock" style="background:#ecfdf5; border:1px solid #a7f3d0; padding:0.55rem 0.8rem; border-radius:8px; font-size:0.83rem;">
+            <strong>NDIS Participant:</strong> <span id="prevNdisParticipant">Participant Name (NDIS # 430000000)</span><br />
+            <strong>Plan Manager:</strong> <span id="prevNdisPlanManager">claims@planmanager.com.au</span><br />
+            <strong>Support Item:</strong> <code id="prevNdisCode">04_049_0104_1_1</code> &mdash; <span id="prevNdisCat">Core — Assistance with Daily Life (House and/or Yard Maintenance)</span>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Description of Supply / Service</th>
+              <th class="num">Qty</th>
+              <th class="num">Unit Price</th>
+              <th class="num" id="prevInvGstHeader">GST (1/11th)</th>
+              <th class="num">Total (AUD)</th>
+            </tr>
+          </thead>
+          <tbody id="prevInvLinesBody"></tbody>
+        </table>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+          <div style="min-width:270px; text-align:right; font-size:0.92rem;">
+            <div>Subtotal (Ex-GST): <strong id="prevInvExGst">$150.00 AUD</strong></div>
+            <div id="prevInvGstLine">Total GST (1/11th): <strong id="prevInvGstTotal">$15.00 AUD</strong></div>
+            <div style="font-size:1.25rem; font-weight:900; color:#059669; margin-top:0.35rem; border-top:2px solid #cbd5e1; padding-top:0.35rem;">
+              Total Payable: <span id="prevInvGrand">$165.00 AUD</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="prevNoGstNote" style="display:none; margin-top:0.65rem; font-size:0.82rem; color:#475569; font-style:italic;">
+          Supplier is not registered for GST. No GST has been charged on this invoice.
+        </div>
+
+        <div class="paper-eft">
+          <strong>Direct Bank Deposit (EFT) &amp; Instant PayID Payment Details:</strong><br />
+          Account Name: <strong id="prevEftName">[YOUR BUSINESS NAME]</strong> &bull;
+          BSB: <code id="prevEftBsb">[YOUR BSB]</code> &bull;
+          Account: <code id="prevEftAcc">[YOUR ACCOUNT NUMBER]</code> &bull;
+          PayID: <code id="prevEftPayId">[YOUR PHONE / PAYID]</code><br />
+          Reference: Please quote Invoice <strong id="prevEftRef">INV-2026-0001</strong> when paying.
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: Drag-and-Drop Bank CSV Expense & GST Credit Scanner -->
+    <section class="tab-panel" id="tab-csv">
+      <div class="pro-upsell-banner no-print" id="csvProBanner">
+        <span>&#128274; <strong>Sample Demo Is Free:</strong> Pro unlocks custom ANZ/CommBank/NAB/Westpac CSV scanning &amp; BAS CSV exports.</span>
+        <button class="btn btn-sm" type="button" data-open-upgrade="1" style="background:#f59e0b;color:#111827;">Unlock Pro — A$29</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Drag-and-Drop Bank CSV Expense &amp; 1/11th GST Credit Scanner</h2>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="loadSampleCsvBtn">Load Sample CSV (15 Expenses)</button>
+            <button class="btn btn-blue btn-sm" type="button" id="exportCsvSummaryBtn">Export Summary CSV</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="csvDropzone" tabindex="0">
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none;" />
+          <strong style="font-size:1rem; color:#34d399;">Drop your ANZ, CommBank, NAB, Westpac, or generic CSV here</strong>
+          <p>Or click to browse a local CSV file &mdash; 100% offline processing inside your browser (zero data leaves your device).</p>
+        </div>
+
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="csvBankFeeGstFree" checked />
+            <span>Exclude GST Credits on Input-Taxed Bank Account Fees (ATO BAS Rule)</span>
+          </label>
+          <span class="pill pill-blue" id="csvDialectPill">Bank Dialect: Waiting for CSV</span>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Deductible Expenses</div>
+          <div class="kpi-val" id="csvCountVal">0</div>
+          <div class="kpi-sub" id="csvSkippedSub">0 income/credit rows skipped</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total Gross Spend</div>
+          <div class="kpi-val" id="csvGrossVal">$0.00</div>
+          <div class="kpi-sub">AUD Total Outgoing</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Claimable 1/11th GST Credits</div>
+          <div class="kpi-val accent" id="csvGstVal">$0.00</div>
+          <div class="kpi-sub" id="csvGstModeSub">GST Registered Mode</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Net Ex-GST Business Cost</div>
+          <div class="kpi-val blue" id="csvNetVal">$0.00</div>
+          <div class="kpi-sub">Income Tax Deduction Base</div>
+        </div>
+      </section>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Category Breakdown</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Expense Category</th>
+                  <th class="num">Txns</th>
+                  <th class="num">Gross (AUD)</th>
+                  <th class="num">GST Credit</th>
+                  <th class="num">Net Ex-GST</th>
+                </tr>
+              </thead>
+              <tbody id="csvCatBody">
+                <tr><td colspan="5" class="muted">Drop a bank CSV or click "Load Sample CSV" to analyze deductible categories.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Scanned Expense Rows</h2>
+          </div>
+          <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th class="num">Gross</th>
+                  <th class="num">GST Credit</th>
+                </tr>
+              </thead>
+              <tbody id="csvRowBody">
+                <tr><td colspan="5" class="muted">No CSV loaded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Editable A4 Flyer & 6 Outreach Templates -->
+    <section class="tab-panel" id="tab-marketing">
+      <div class="pro-upsell-banner no-print" id="marketingProBanner">
+        <span>&#128274; <strong>Flyer Editor &amp; Template #1 Are Free:</strong> Pro unlocks Templates #2–#6, Print/PDF Export &amp; Standalone HTML Downloads.</span>
+        <button class="btn btn-sm" type="button" data-open-upgrade="1" style="background:#f59e0b;color:#111827;">Unlock Pro — A$29</button>
+      </div>
+      <div class="card flyer-editor">
+        <div class="card-header">
+          <h2>Editable Printable A4 Tradie Flyer</h2>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="printFlyerBtn">Print A4 Flyer / Save PDF</button>
+            <button class="btn btn-blue btn-sm" type="button" id="downloadFlyerBtn">Download Flyer HTML</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="flyerTagline">Services Tagline</label>
+            <input type="text" id="flyerTagline" value="Lawn Mowing • Steel-Blade Edging • Bond-Vacate Resets • NDIS Yard Care" />
+          </div>
+          <div class="field">
+            <label for="flyerPromo">Highlight / Street-Cluster Promo Box</label>
+            <input type="text" id="flyerPromo" value="STREET-CLUSTER OFFER (SAVE 15%): Pre-book a fortnightly maintenance pass or text your street name while our trailer is already on your street!" />
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:0.75rem;">
+          <div class="field"><label for="tier1Title">Card 1 Title</label><input type="text" id="tier1Title" value="1. Standard Residential Mow & Edge" /></div>
+          <div class="field"><label for="tier1Price">Card 1 Price</label><input type="text" id="tier1Price" value="$90" /></div>
+          <div class="field"><label for="tier1Desc">Card 1 Description</label><input type="text" id="tier1Desc" value="Front & back lawn cut, crisp steel-blade edging, whipper-snipping & full path blower clean." /></div>
+
+          <div class="field"><label for="tier2Title">Card 2 Title</label><input type="text" id="tier2Title" value="2. Large / Corner Block + Green Waste" /></div>
+          <div class="field"><label for="tier2Price">Card 2 Price</label><input type="text" id="tier2Price" value="$140" /></div>
+          <div class="field"><label for="tier2Desc">Card 2 Description</label><input type="text" id="tier2Desc" value="Larger block cut, perimeter hedge tidy, path weed spray & green waste bin/haul option." /></div>
+
+          <div class="field"><label for="tier3Title">Card 3 Title</label><input type="text" id="tier3Title" value="3. NDIS Plan / Self-Managed Yard Care" /></div>
+          <div class="field"><label for="tier3Price">Card 3 Price</label><input type="text" id="tier3Price" value="$165" /></div>
+          <div class="field"><label for="tier3Desc">Card 3 Description</label><input type="text" id="tier3Desc" value="Compliant NDIS Support Item 04_049_0104_1_1 itemized invoice issued same day for fast claim." /></div>
+
+          <div class="field"><label for="tier4Title">Card 4 Title</label><input type="text" id="tier4Title" value="4. 24hr Real Estate Bond-Vacate Reset" /></div>
+          <div class="field"><label for="tier4Price">Card 4 Price</label><input type="text" id="tier4Price" value="$240" /></div>
+          <div class="field"><label for="tier4Desc">Card 4 Description</label><input type="text" id="tier4Desc" value="Full end-of-lease overhaul + itemized invoice & date-stamped before/after inspection photos." /></div>
+        </div>
+      </div>
+
+      <!-- Printable A4 Flyer Preview -->
+      <article class="paper-preview" id="printableFlyerSheet" style="margin-bottom:1rem;">
+        <div class="paper-header">
+          <div>
+            <span class="paper-badge" style="background:#059669; color:#fff; border:none;">LOCALLY OWNED IN <span id="flyerSuburbBadge">[YOUR SUBURB / STATE]</span> &bull; ABN <span id="flyerAbnBadge">[YOUR ABN]</span></span>
+            <h1 id="flyerBizTitle" style="margin:0.35rem 0 0.2rem 0; font-size:1.85rem;">[YOUR BUSINESS NAME]</h1>
+            <div style="font-weight:700; color:#334155; font-size:0.95rem;" id="flyerPrevTagline"></div>
+            <div style="font-size:0.84rem; color:#475569; margin-top:0.2rem;">
+              Servicing <span id="flyerSuburbText">[YOUR SUBURB / STATE]</span> &bull; <span id="flyerGstBadge">Official ATO Tax Invoice (1/11th GST)</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.74rem; font-weight:700; color:#64748b; text-transform:uppercase;">Call / SMS / Instant PayID</div>
+            <div style="font-size:1.5rem; font-weight:900; color:#059669;" id="flyerPhoneText">[YOUR PHONE / PAYID]</div>
+            <div style="font-size:0.8rem; color:#334155;">EFT BSB: <strong id="flyerBsbText">[YOUR BSB]</strong> &bull; Acc: <strong id="flyerAccText">[YOUR ACCOUNT NUMBER]</strong></div>
+          </div>
+        </div>
+
+        <div class="flyer-grid">
+          <div class="flyer-tier">
+            <span class="flyer-price" id="prevTier1Price">$90</span>
+            <strong style="color:#065f46; display:block; margin-bottom:0.25rem;" id="prevTier1Title"></strong>
+            <p style="margin:0; font-size:0.83rem; color:#475569;" id="prevTier1Desc"></p>
+          </div>
+          <div class="flyer-tier">
+            <span class="flyer-price" id="prevTier2Price">$140</span>
+            <strong style="color:#065f46; display:block; margin-bottom:0.25rem;" id="prevTier2Title"></strong>
+            <p style="margin:0; font-size:0.83rem; color:#475569;" id="prevTier2Desc"></p>
+          </div>
+          <div class="flyer-tier">
+            <span class="flyer-price" id="prevTier3Price">$165</span>
+            <strong style="color:#065f46; display:block; margin-bottom:0.25rem;" id="prevTier3Title"></strong>
+            <p style="margin:0; font-size:0.83rem; color:#475569;" id="prevTier3Desc"></p>
+          </div>
+          <div class="flyer-tier">
+            <span class="flyer-price" id="prevTier4Price">$240</span>
+            <strong style="color:#065f46; display:block; margin-bottom:0.25rem;" id="prevTier4Title"></strong>
+            <p style="margin:0; font-size:0.83rem; color:#475569;" id="prevTier4Desc"></p>
+          </div>
+        </div>
+
+        <div class="flyer-promo" id="flyerPrevPromo"></div>
+
+        <div class="flyer-footer">
+          <div style="font-size:0.84rem; color:#cbd5e1;">
+            <div style="font-weight:800; color:#34d399; font-size:0.98rem; margin-bottom:0.2rem;">FAST QUOTES &amp; EASY PAYMENT</div>
+            &bull; <strong>Business:</strong> <span id="flyerFootBiz">[YOUR BUSINESS NAME]</span> (ABN <span id="flyerFootAbn">[YOUR ABN]</span>)<br />
+            &bull; <strong>PayID / SMS:</strong> <span id="flyerFootPhone">[YOUR PHONE / PAYID]</span> &bull; <strong>EFT:</strong> <span id="flyerFootBsb">[YOUR BSB]</span> / <span id="flyerFootAcc">[YOUR ACCOUNT NUMBER]</span><br />
+            &bull; <strong>Contact / Booking:</strong> <span id="flyerFootBooking">[YOUR BOOKING EMAIL OR LINK]</span>
+          </div>
+          <div style="border:2px dashed #34d399; border-radius:8px; padding:0.65rem 0.9rem; text-align:center; min-width:165px;">
+            <div style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase;">NDIS &amp; Bond Ready</div>
+            <div style="font-weight:800; color:#fff; font-size:0.9rem;">Same-Day Invoice</div>
+            <div style="font-size:0.74rem; color:#34d399;" id="flyerFootGst">GST Registered (1/11th)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 Outreach Templates -->
+      <div class="card outreach-section">
+        <div class="card-header">
+          <h2>6 Live-Substituted Outreach Templates</h2>
+          <span class="muted">Automatically updates from your saved Business Profile above</span>
+        </div>
+        <div class="template-grid" id="outreachTemplatesGrid"></div>
+      </div>
+    </section>
+
+    <footer class="muted no-print" style="text-align:center; padding-top:0.5rem;">
+      Aussie Tradie GST, NDIS &amp; Business Operations Toolkit v6 &bull; 100% Offline Local-First Suite &bull; Bookkeeping aid only; confirm BAS filings with your registered BAS/tax agent.
+    </footer>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite">Saved!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PROFILE_KEY = "au_tradie_toolkit_profile_v6";
+  var LEDGER_KEY = "au_tradie_toolkit_ledger_v6";
+
+  var SAMPLE_CSV_TEXT = [
+    "date,description,amount_aud,category_hint,gst_note",
+    "2026-08-03,AMPOL FOODARY EXPRESS UNLEADED 91,78.40,Fuel,Taxable 1/11th",
+    "2026-08-05,BUNNINGS WAREHOUSE STEEL EDGER BLADES X4,44.00,Tools & Hardware,Taxable 1/11th",
+    "2026-08-07,LANDSCAPE SUPPLY YARD 2.7MM TRIMMER LINE SPOOL,66.00,Supplies & Consumables,Taxable 1/11th",
+    "2026-08-09,BP CONNECT DIESEL FUEL FILL,92.50,Fuel,Taxable 1/11th",
+    "2026-08-11,TOTAL TOOLS SAFETY EAR MUFFS AND VISOR,89.10,Tools & Hardware,Taxable 1/11th",
+    "2026-08-13,CLOUD BOOKKEEPING SOFTWARE MONTHLY SUBSCRIPTION,33.00,Software & Comms,Taxable 1/11th",
+    "2026-08-15,COUNCIL TRANSFER STATION GREEN WASTE TIP FEE,28.50,Supplies & Consumables,Taxable 1/11th",
+    "2026-08-17,LOCAL MOWER SHOP 2-STROKE OIL & SPARK PLUG,39.60,Tools & Hardware,Taxable 1/11th",
+    "2026-08-19,7-ELEVEN FUEL EXPRESS MOWER JERRY CAN FILL,31.90,Fuel,Taxable 1/11th",
+    "2026-08-21,WORKWEAR OUTLET SAFETY CHAPS & RIGGERS GLOVES,115.50,Supplies & Consumables,Taxable 1/11th",
+    "2026-08-23,MOBILE BUSINESS DATA & CALL PLAN MONTHLY,55.00,Software & Comms,Taxable 1/11th",
+    "2026-08-25,SYDNEY TOOLS HEAVY DUTY GREASE GUN & KIT,71.50,Tools & Hardware,Taxable 1/11th",
+    "2026-08-27,LOCAL RURAL SUPPLY HERBICIDE 5L & SPRAYER NOZZLE,60.50,Supplies & Consumables,Taxable 1/11th",
+    "2026-08-29,UNITED PETROLEUM FUEL STOP E10 UNLEADED,68.20,Fuel,Taxable 1/11th",
+    "2026-08-31,BUSINESS TRANSACTION ACCOUNT MONTHLY KEEPING FEE,10.00,Bank Fees,GST-Free Input Taxed"
+  ].join("\n");
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function showToast(msg) {
+    var box = byId("toastBox");
+    box.textContent = msg;
+    box.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () {
+      box.classList.remove("show");
+    }, 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Exact integer-cent parser avoiding IEEE-754 float drift
+  function parseToCents(raw) {
+    var s = String(raw == null ? "0" : raw).replace(/[$,\s]/g, "").trim();
+    if (!s || !/^-?\d*(\.\d*)?$/.test(s)) return 0;
+    var neg = s.charAt(0) === "-";
+    if (neg) s = s.slice(1);
+    var parts = s.split(".");
+    var whole = parseInt(parts[0] || "0", 10) || 0;
+    var frac = (parts[1] || "") + "000";
+    var cents2 = parseInt(frac.slice(0, 2), 10) || 0;
+    var third = parseInt(frac.charAt(2), 10) || 0;
+    var total = whole * 100 + cents2 + (third >= 5 ? 1 : 0);
+    return neg ? -total : total;
+  }
+
+  function formatAud(cents) {
+    var sign = cents < 0 ? "-" : "";
+    var abs = Math.abs(Math.round(cents));
+    var dollars = Math.floor(abs / 100);
+    var rem = abs % 100;
+    var dStr = String(dollars).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return sign + "$" + dStr + "." + (rem < 10 ? "0" : "") + rem;
+  }
+
+  function gst11thCents(grossCents, gstRegistered) {
+    if (!gstRegistered || grossCents <= 0) return 0;
+    return Math.floor((grossCents * 2 + 11) / 22);
+  }
+
+  function computeTreasurySplit(grossCents, gstRegistered) {
+    var g = Math.max(0, Math.round(grossCents));
+    var gst = gst11thCents(g, gstRegistered);
+    var net = g - gst;
+    var op = Math.floor((net * 666 + 1000) / 2000);
+    var draw = Math.floor((net * 666 + 1000) / 2000);
+    var res = net - (op + draw);
+    return {
+      gross: g,
+      gst: gst,
+      net: net,
+      opScale: op,
+      personalDraw: draw,
+      assetReserve: res
+    };
+  }
+
+  // ---------------- Profile Management ----------------
+  function readProfileInputs() {
+    return {
+      businessName: byId("profileBusinessName").value.trim(),
+      abn: byId("profileAbn").value.trim(),
+      phonePayId: byId("profilePhonePayId").value.trim(),
+      bsb: byId("profileBsb").value.trim(),
+      account: byId("profileAccount").value.trim(),
+      suburb: byId("profileSuburb").value.trim(),
+      bookingContact: byId("profileBookingContact").value.trim(),
+      gstRegistered: Boolean(byId("profileGstRegistered").checked)
+    };
+  }
+
+  function getSubstitutedProfile() {
+    var p = readProfileInputs();
+    return {
+      businessName: p.businessName || "[YOUR BUSINESS NAME]",
+      abn: p.abn || "[YOUR ABN]",
+      phonePayId: p.phonePayId || "[YOUR PHONE / PAYID]",
+      bsb: p.bsb || "[YOUR BSB]",
+      account: p.account || "[YOUR ACCOUNT NUMBER]",
+      suburb: p.suburb || "[YOUR SUBURB / STATE]",
+      bookingContact: p.bookingContact || "[YOUR BOOKING EMAIL OR LINK]",
+      gstRegistered: p.gstRegistered,
+      gstStatusText: p.gstRegistered
+        ? "Official ATO Tax Invoice (GST Included — 1/11th)"
+        : "Sole Trader Invoice (Not GST Registered — No GST Charged)"
+    };
+  }
+
+  function saveProfileToStorage(notify) {
+    var data = readProfileInputs();
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+      if (notify) showToast("Business profile saved locally.");
+    } catch (e) {
+      if (notify) showToast("Profile applied (storage restricted in this browser mode).");
+    }
+  }
+
+  function loadProfileFromStorage() {
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (typeof data.businessName === "string") byId("profileBusinessName").value = data.businessName;
+      if (typeof data.abn === "string") byId("profileAbn").value = data.abn;
+      if (typeof data.phonePayId === "string") byId("profilePhonePayId").value = data.phonePayId;
+      if (typeof data.bsb === "string") byId("profileBsb").value = data.bsb;
+      if (typeof data.account === "string") byId("profileAccount").value = data.account;
+      if (typeof data.suburb === "string") byId("profileSuburb").value = data.suburb;
+      if (typeof data.bookingContact === "string") byId("profileBookingContact").value = data.bookingContact;
+      if (typeof data.gstRegistered === "boolean") byId("profileGstRegistered").checked = data.gstRegistered;
+    } catch (e) {
+      // Ignore unavailable localStorage
+    }
+  }
+
+  function resetProfilePlaceholders() {
+    byId("profileBusinessName").value = "";
+    byId("profileAbn").value = "";
+    byId("profilePhonePayId").value = "";
+    byId("profileBsb").value = "";
+    byId("profileAccount").value = "";
+    byId("profileSuburb").value = "";
+    byId("profileBookingContact").value = "";
+    byId("profileGstRegistered").checked = true;
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+    refreshAllViews();
+    showToast("Profile reset to clean placeholders.");
+  }
+
+  function updateHeaderPills() {
+    var sp = getSubstitutedProfile();
+    var gstPill = byId("topGstPill");
+    if (sp.gstRegistered) {
+      gstPill.textContent = "GST Registered (1/11th)";
+      gstPill.className = "pill pill-green";
+    } else {
+      gstPill.textContent = "Not GST Registered (0% GST)";
+      gstPill.className = "pill pill-amber";
+    }
+    byId("topProfilePill").textContent = "Profile: " + (readProfileInputs().businessName || "YOUR BUSINESS NAME");
+  }
+
+  // ---------------- Calculator & Session Ledger ----------------
+  function refreshCalculator() {
+    var p = readProfileInputs();
+    var grossCents = parseToCents(byId("calcGrossInput").value);
+    var s = computeTreasurySplit(grossCents, p.gstRegistered);
+
+    byId("kpiGross").textContent = formatAud(s.gross);
+    byId("kpiGst").textContent = formatAud(s.gst);
+    byId("kpiGstSub").textContent = p.gstRegistered ? "GST Registered (1/11th)" : "Non-GST Sole Trader (0%)";
+    byId("kpiNet").textContent = formatAud(s.net);
+    byId("kpiSplit").textContent = formatAud(s.opScale) + " / " + formatAud(s.personalDraw) + " / " + formatAud(s.assetReserve);
+
+    byId("calcModeBadge").textContent = p.gstRegistered ? "GST Mode: 1/11th Active" : "Non-GST Mode ($0.00 GST)";
+    byId("calcModeBadge").className = p.gstRegistered ? "pill pill-green" : "pill pill-amber";
+
+    byId("tblGross").textContent = formatAud(s.gross);
+    byId("tblGstRule").textContent = p.gstRegistered ? "1/11th (GST Registered)" : "0% (Not GST Registered)";
+    byId("tblGst").textContent = formatAud(s.gst);
+    byId("tblNet").innerHTML = "<strong>" + formatAud(s.net) + "</strong>";
+    byId("tblOp").textContent = formatAud(s.opScale);
+    byId("tblDraw").textContent = formatAud(s.personalDraw);
+    byId("tblRes").textContent = formatAud(s.assetReserve);
+
+    var recon = s.opScale + s.personalDraw + s.assetReserve === s.net;
+    byId("splitReconcilePill").textContent = recon ? "Reconciled 100.00%" : "Variance";
+  }
+
+  function loadLedgerRows() {
+    try {
+      var raw = localStorage.getItem(LEDGER_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveLedgerRows(rows) {
+    try {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(rows));
+    } catch (e) {}
+  }
+
+  function isPro() {
+    return Boolean(window.BubbaProLicense && window.BubbaProLicense.getStatus("tradie").unlocked);
+  }
+
+  function refreshProUi() {
+    var st = window.BubbaProLicense ? window.BubbaProLicense.getStatus("tradie") : { unlocked: false };
+    var unlocked = Boolean(st.unlocked);
+    document.body.classList.toggle("is-pro", unlocked);
+    var badge = byId("licenseBadge");
+    var btn = byId("unlockProBtn");
+    if (badge) {
+      if (unlocked && st.payload) {
+        badge.textContent = "PRO UNLOCKED · " + (st.payload.id || "VERIFIED");
+        badge.className = "pill pill-green";
+      } else {
+        badge.textContent = "FREE EDITION";
+        badge.className = "pill pill-amber";
+      }
+    }
+    if (btn) {
+      btn.textContent = unlocked ? "Manage Pro Key" : "⚡ Unlock Pro (A$29)";
+      btn.style.background = unlocked ? "#1e293b" : "#f59e0b";
+      btn.style.color = unlocked ? "#e2e8f0" : "#111827";
+    }
+    refreshFlyerAndTemplates();
+  }
+
+  function openProUpgrade(note) {
+    if (note) showToast(note);
+    if (!window.BubbaProLicense) {
+      return showToast("License module not loaded.");
+    }
+    window.BubbaProLicense.openUpgradeModal({
+      product: "tradie",
+      title: "Aussie Tradie GST & NDIS Pro",
+      onUnlock: function () {
+        refreshProUi();
+        showToast("Pro Edition unlocked!");
+      },
+      onDeactivate: function () {
+        refreshProUi();
+        showToast("License key removed.");
+      }
+    });
+  }
+
+  function appendLedgerEntry(grossCents, desc) {
+    var p = readProfileInputs();
+    var s = computeTreasurySplit(grossCents, p.gstRegistered);
+    var rows = loadLedgerRows();
+    if (!isPro() && rows.length >= 10) {
+      openProUpgrade("Free Edition holds up to 10 session ledger rows — Unlock Pro for unlimited history.");
+      return;
+    }
+    rows.unshift({
+      ts: new Date().toISOString().slice(0, 19).replace("T", " "),
+      desc: desc || "Service Job",
+      gstMode: p.gstRegistered ? "1/11th GST" : "No GST",
+      gross: s.gross,
+      gst: s.gst,
+      net: s.net,
+      opScale: s.opScale,
+      personalDraw: s.personalDraw,
+      assetReserve: s.assetReserve
+    });
+    saveLedgerRows(rows);
+    renderLedger();
+    showToast("Logged " + formatAud(s.gross) + " to Session Ledger.");
+  }
+
+  function renderLedger() {
+    var rows = loadLedgerRows();
+    var body = byId("ledgerBody");
+    var foot = byId("ledgerFoot");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="9" class="muted">No session entries logged yet. Click "Log to Session Ledger" above to record a job split.</td></tr>';
+      foot.innerHTML = "";
+      return;
+    }
+    var tot = { gross: 0, gst: 0, net: 0, op: 0, draw: 0, res: 0 };
+    var html = rows.map(function (r) {
+      tot.gross += r.gross;
+      tot.gst += r.gst;
+      tot.net += r.net;
+      tot.op += r.opScale;
+      tot.draw += r.personalDraw;
+      tot.res += r.assetReserve;
+      return (
+        "<tr>" +
+        "<td>" + escapeHtml(r.ts) + "</td>" +
+        "<td>" + escapeHtml(r.desc) + "</td>" +
+        "<td>" + escapeHtml(r.gstMode) + "</td>" +
+        '<td class="num">' + formatAud(r.gross) + "</td>" +
+        '<td class="num">' + formatAud(r.gst) + "</td>" +
+        '<td class="num">' + formatAud(r.net) + "</td>" +
+        '<td class="num">' + formatAud(r.opScale) + "</td>" +
+        '<td class="num">' + formatAud(r.personalDraw) + "</td>" +
+        '<td class="num">' + formatAud(r.assetReserve) + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+    body.innerHTML = html;
+    foot.innerHTML = (
+      '<tr style="font-weight:800; background:#0f172a;">' +
+      '<td colspan="3">SESSION TOTALS (' + rows.length + " entries)</td>" +
+      '<td class="num">' + formatAud(tot.gross) + "</td>" +
+      '<td class="num">' + formatAud(tot.gst) + "</td>" +
+      '<td class="num">' + formatAud(tot.net) + "</td>" +
+      '<td class="num">' + formatAud(tot.op) + "</td>" +
+      '<td class="num">' + formatAud(tot.draw) + "</td>" +
+      '<td class="num">' + formatAud(tot.res) + "</td>" +
+      "</tr>"
+    );
+  }
+
+  // ---------------- Invoice Builder ----------------
+  var invoiceLines = [
+    { desc: "NDIS Yard & Path Safety Maintenance (Mow, Edge, Snip & Clear)", qty: 1, unitPrice: "165.00" }
+  ];
+
+  function renderInvoiceLineEditors() {
+    var p = readProfileInputs();
+    var body = byId("invLineEditorBody");
+    body.innerHTML = invoiceLines.map(function (line, idx) {
+      var qty = Math.max(0, parseFloat(line.qty) || 0);
+      var unitCents = parseToCents(line.unitPrice);
+      var lineGross = Math.round(qty * unitCents);
+      var lineGst = gst11thCents(lineGross, p.gstRegistered);
+      return (
+        "<tr>" +
+        '<td><input type="text" class="inv-desc" data-idx="' + idx + '" value="' + escapeHtml(line.desc) + '" /></td>' +
+        '<td><input type="number" class="inv-qty" data-idx="' + idx + '" min="0" step="0.5" value="' + escapeHtml(line.qty) + '" /></td>' +
+        '<td><input type="number" class="inv-price" data-idx="' + idx + '" min="0" step="0.01" value="' + escapeHtml(line.unitPrice) + '" /></td>' +
+        '<td class="num">' + formatAud(lineGst) + "</td>" +
+        '<td class="num"><strong>' + formatAud(lineGross) + "</strong></td>" +
+        '<td><button type="button" class="btn btn-danger btn-sm inv-del" data-idx="' + idx + '">Del</button></td>' +
+        "</tr>"
+      );
+    }).join("");
+
+    body.querySelectorAll(".inv-desc").forEach(function (el) {
+      el.addEventListener("input", function () {
+        invoiceLines[Number(el.dataset.idx)].desc = el.value;
+        refreshInvoicePreview();
+      });
+    });
+    body.querySelectorAll(".inv-qty").forEach(function (el) {
+      el.addEventListener("input", function () {
+        invoiceLines[Number(el.dataset.idx)].qty = el.value;
+        renderInvoiceLineEditors();
+        refreshInvoicePreview();
+      });
+    });
+    body.querySelectorAll(".inv-price").forEach(function (el) {
+      el.addEventListener("input", function () {
+        invoiceLines[Number(el.dataset.idx)].unitPrice = el.value;
+        renderInvoiceLineEditors();
+        refreshInvoicePreview();
+      });
+    });
+    body.querySelectorAll(".inv-del").forEach(function (el) {
+      el.addEventListener("click", function () {
+        if (invoiceLines.length <= 1) {
+          showToast("Invoice requires at least one line item.");
+          return;
+        }
+        invoiceLines.splice(Number(el.dataset.idx), 1);
+        renderInvoiceLineEditors();
+        refreshInvoicePreview();
+      });
+    });
+  }
+
+  function computeInvoiceTotals() {
+    var p = readProfileInputs();
+    var totalGross = 0;
+    var rows = invoiceLines.map(function (line) {
+      var qty = Math.max(0, parseFloat(line.qty) || 0);
+      var unitCents = parseToCents(line.unitPrice);
+      var lineGross = Math.round(qty * unitCents);
+      var lineGst = gst11thCents(lineGross, p.gstRegistered);
+      totalGross += lineGross;
+      return {
+        desc: line.desc || "Service",
+        qty: qty,
+        unitCents: unitCents,
+        lineGross: lineGross,
+        lineGst: lineGst
+      };
+    });
+    var totalGst = gst11thCents(totalGross, p.gstRegistered);
+    var totalExGst = totalGross - totalGst;
+    return { rows: rows, totalGross: totalGross, totalGst: totalGst, totalExGst: totalExGst };
+  }
+
+  function refreshInvoicePreview() {
+    var sp = getSubstitutedProfile();
+    var ndisOn = byId("invNdisEnabled").checked;
+    byId("ndisFieldsBox").style.display = ndisOn ? "grid" : "none";
+    byId("prevNdisBlock").style.display = ndisOn ? "block" : "none";
+
+    byId("prevInvTitle").textContent = sp.gstRegistered ? "TAX INVOICE" : "INVOICE";
+    byId("prevSupName").textContent = sp.businessName;
+    byId("prevSupAbn").textContent = sp.abn;
+    byId("prevSupPhone").textContent = sp.phonePayId;
+    byId("prevSupSuburb").textContent = sp.suburb;
+
+    var invNum = byId("invNumber").value.trim() || "INV-2026-0001";
+    byId("prevInvNum").textContent = invNum;
+    byId("prevInvDate").textContent = byId("invDate").value || "2026-08-31";
+    byId("prevInvTerms").textContent = byId("invTerms").value;
+    byId("prevInvStatus").textContent = byId("invStatus").value;
+
+    byId("prevClientName").textContent = byId("invClientName").value.trim() || "Client Name";
+    byId("prevClientContact").textContent = byId("invClientContact").value.trim();
+    byId("prevNdisParticipant").textContent = byId("invNdisParticipant").value.trim() || "Participant";
+    byId("prevNdisPlanManager").textContent = byId("invNdisPlanManager").value.trim() || "Plan Manager";
+    byId("prevNdisCode").textContent = byId("invNdisItemCode").value.trim() || "04_049_0104_1_1";
+    byId("prevNdisCat").textContent = byId("invNdisCategory").value.trim();
+
+    var calc = computeInvoiceTotals();
+    byId("prevInvGstHeader").textContent = sp.gstRegistered ? "GST (1/11th)" : "GST (0%)";
+    byId("prevInvLinesBody").innerHTML = calc.rows.map(function (r) {
+      return (
+        "<tr>" +
+        "<td>" + escapeHtml(r.desc) + "</td>" +
+        '<td class="num">' + escapeHtml(r.qty) + "</td>" +
+        '<td class="num">' + formatAud(r.unitCents) + "</td>" +
+        '<td class="num">' + formatAud(r.lineGst) + "</td>" +
+        '<td class="num"><strong>' + formatAud(r.lineGross) + "</strong></td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    byId("prevInvExGst").textContent = formatAud(calc.totalExGst) + " AUD";
+    byId("prevInvGstTotal").textContent = formatAud(calc.totalGst) + " AUD";
+    byId("prevInvGrand").textContent = formatAud(calc.totalGross) + " AUD";
+    byId("prevInvGstLine").style.display = sp.gstRegistered ? "block" : "none";
+    byId("prevNoGstNote").style.display = sp.gstRegistered ? "none" : "block";
+
+    byId("prevEftName").textContent = sp.businessName;
+    byId("prevEftBsb").textContent = sp.bsb;
+    byId("prevEftAcc").textContent = sp.account;
+    byId("prevEftPayId").textContent = sp.phonePayId;
+    byId("prevEftRef").textContent = invNum;
+  }
+
+  // ---------------- Bank CSV Scanner ----------------
+  var lastCsvResult = null;
+  var lastCsvRawText = "";
+
+  function parseCsvMatrix(text) {
+    var cleaned = String(text || "").replace(/^\uFEFF/, "");
+    var rows = [];
+    var row = [];
+    var field = "";
+    var inQuotes = false;
+    for (var i = 0; i < cleaned.length; i++) {
+      var ch = cleaned.charAt(i);
+      if (inQuotes) {
+        if (ch === '"') {
+          if (cleaned.charAt(i + 1) === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field.trim());
+          field = "";
+        } else if (ch === "\n") {
+          row.push(field.trim());
+          if (row.some(function (c) { return c !== ""; })) rows.push(row);
+          row = [];
+          field = "";
+        } else if (ch === "\r") {
+          // ignore CR
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field.trim());
+      if (row.some(function (c) { return c !== ""; })) rows.push(row);
+    }
+    return rows;
+  }
+
+  function categorizeExpense(desc, hint) {
+    var s = (String(desc || "") + " " + String(hint || "")).toUpperCase();
+    if (/BANK FEE|ACCOUNT FEE|KEEPING FEE|SERVICING FEE|MONTHLY FEE|OVERDRAFT|INTEREST CHARGED/.test(s)) {
+      return { category: "Bank Fees", gstFreeBankFee: true };
+    }
+    if (/STRIPE FEE|SQUARE FEE|MERCHANT FEE|CARD SURCHARGE/.test(s)) {
+      return { category: "Bank Fees", gstFreeBankFee: false };
+    }
+    if (/AMPOL|BP |BP CONNECT|CALTEX|SHELL|7-ELEVEN|UNITED|EG FUEL|FUEL|PETROL|DIESEL|UNLEADED|SERVO|SUPERCHEAP|REPCO/.test(s)) {
+      return { category: "Fuel", gstFreeBankFee: false };
+    }
+    if (/BUNNINGS|TOTAL TOOLS|SYDNEY TOOLS|MITRE 10|STIHL|HUSQVARNA|MOWER|MAKITA|RYOBI|BLADE|SPARK PLUG|GREASE GUN|HARDWARE|TOOLS/.test(s)) {
+      return { category: "Tools & Hardware", gstFreeBankFee: false };
+    }
+    if (/TRIMMER|NYLON|CHAPS|GLOVES|PPE|TIP FEE|TRANSFER STATION|GREEN WASTE|HERBICIDE|SPRAY|NURSERY|LANDSCAPE|SUPPLIES/.test(s)) {
+      return { category: "Supplies & Consumables", gstFreeBankFee: false };
+    }
+    if (/SOFTWARE|BOOKKEEPING|XERO|MYOB|QUICKBOOKS|MICROSOFT|GOOGLE|ADOBE|TELSTRA|OPTUS|VODAFONE|MOBILE|DATA|CLOUD|COMMS/.test(s)) {
+      return { category: "Software & Comms", gstFreeBankFee: false };
+    }
+    return { category: "Other Deductible", gstFreeBankFee: false };
+  }
+
+  function detectAndParseBankCsv(text) {
+    var matrix = parseCsvMatrix(text);
+    if (!matrix.length) {
+      return { dialect: "Empty", items: [], skippedIncome: 0 };
+    }
+    var first = matrix[0].map(function (c) { return c.toLowerCase(); });
+    var looksLikeHeader = first.some(function (c) {
+      return /^(date|transaction date|narrative|description|amount|amount_aud|debit|debit amount|credit|bank account|merchant name)$/.test(c);
+    });
+
+    var dialect = "Generic CSV";
+    var dataRows = looksLikeHeader ? matrix.slice(1) : matrix;
+    var items = [];
+    var skippedIncome = 0;
+
+    if (!looksLikeHeader) {
+      // Headerless ANZ or CommBank format: Date, Amount, Description [, Balance]
+      dialect = matrix[0].length >= 4 ? "CommBank / ANZ (Headerless)" : "ANZ / Generic (Headerless)";
+      dataRows.forEach(function (r) {
+        if (r.length < 3) return;
+        var dt = r[0];
+        var amt = parseToCents(r[1]);
+        var desc = r[2];
+        if (amt < 0) {
+          items.push({ date: dt, desc: desc, gross: Math.abs(amt), hint: "" });
+        } else if (amt > 0) {
+          skippedIncome++;
+        }
+      });
+      return { dialect: dialect, items: items, skippedIncome: skippedIncome };
+    }
+
+    function findCol(candidates) {
+      for (var i = 0; i < candidates.length; i++) {
+        var idx = first.indexOf(candidates[i]);
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    var dateIdx = findCol(["date", "transaction date", "posted date"]);
+    var debitIdx = findCol(["debit amount", "debit", "debit_aud"]);
+    var creditIdx = findCol(["credit amount", "credit", "credit_aud"]);
+    var amtIdx = findCol(["amount_aud", "amount", "value"]);
+    var descIdx = findCol(["description", "narrative", "transaction details", "merchant name", "details", "memo"]);
+    var hintIdx = findCol(["category_hint", "category", "categories"]);
+
+    if (first.indexOf("narrative") !== -1 && debitIdx !== -1) {
+      dialect = "Westpac CSV";
+    } else if (first.indexOf("transaction details") !== -1 || first.indexOf("merchant name") !== -1) {
+      dialect = "NAB CSV";
+    } else if (first.indexOf("balance") !== -1 && amtIdx !== -1) {
+      dialect = "CommBank CSV";
+    } else if (first.indexOf("amount_aud") !== -1 && first.indexOf("gst_note") !== -1) {
+      dialect = "Toolkit Expense CSV";
+    } else if (amtIdx !== -1 && descIdx !== -1) {
+      dialect = "ANZ / Generic CSV";
+    }
+
+    // Check if single Amount column has any negatives (bank statement) vs all positive (expense list)
+    var singleAmtHasNeg = false;
+    if (amtIdx !== -1 && debitIdx === -1) {
+      singleAmtHasNeg = dataRows.some(function (r) { return parseToCents(r[amtIdx]) < 0; });
+    }
+    var positiveAreExpenses = (amtIdx !== -1 && (first[amtIdx] === "amount_aud" || !singleAmtHasNeg));
+
+    dataRows.forEach(function (r) {
+      var dt = dateIdx !== -1 ? (r[dateIdx] || "") : (r[0] || "");
+      var desc = descIdx !== -1 ? (r[descIdx] || "") : (r[1] || "");
+      if (first.indexOf("merchant name") !== -1 && r[first.indexOf("merchant name")]) {
+        desc = (desc ? desc + " — " : "") + r[first.indexOf("merchant name")];
+      }
+      var hint = hintIdx !== -1 ? (r[hintIdx] || "") : "";
+
+      if (debitIdx !== -1) {
+        var deb = Math.abs(parseToCents(r[debitIdx]));
+        var cred = creditIdx !== -1 ? Math.abs(parseToCents(r[creditIdx])) : 0;
+        if (deb > 0) {
+          items.push({ date: dt, desc: desc, gross: deb, hint: hint });
+        } else if (cred > 0) {
+          skippedIncome++;
+        }
+      } else if (amtIdx !== -1) {
+        var val = parseToCents(r[amtIdx]);
+        if (val < 0) {
+          items.push({ date: dt, desc: desc, gross: Math.abs(val), hint: hint });
+        } else if (val > 0) {
+          if (positiveAreExpenses) {
+            items.push({ date: dt, desc: desc, gross: val, hint: hint });
+          } else {
+            skippedIncome++;
+          }
+        }
+      }
+    });
+
+    return { dialect: dialect, items: items, skippedIncome: skippedIncome };
+  }
+
+  function analyzeAndRenderCsv(rawText) {
+    lastCsvRawText = rawText;
+    var parsed = detectAndParseBankCsv(rawText);
+    var p = readProfileInputs();
+    var excludeBankFeeGst = byId("csvBankFeeGstFree").checked;
+
+    var catMap = {};
+    var totalGross = 0;
+    var totalGst = 0;
+
+    var enriched = parsed.items.map(function (item) {
+      var catInfo = categorizeExpense(item.desc, item.hint);
+      var gstCredit = 0;
+      var rule = "0% (Non-GST)";
+      if (p.gstRegistered) {
+        if (catInfo.gstFreeBankFee && excludeBankFeeGst) {
+          gstCredit = 0;
+          rule = "GST-Free (Bank Fee)";
+        } else {
+          gstCredit = gst11thCents(item.gross, true);
+          rule = "1/11th Claimable";
+        }
+      }
+      var net = item.gross - gstCredit;
+      totalGross += item.gross;
+      totalGst += gstCredit;
+
+      if (!catMap[catInfo.category]) {
+        catMap[catInfo.category] = { count: 0, gross: 0, gst: 0, net: 0 };
+      }
+      catMap[catInfo.category].count += 1;
+      catMap[catInfo.category].gross += item.gross;
+      catMap[catInfo.category].gst += gstCredit;
+      catMap[catInfo.category].net += net;
+
+      return {
+        date: item.date,
+        desc: item.desc,
+        category: catInfo.category,
+        rule: rule,
+        gross: item.gross,
+        gstCredit: gstCredit,
+        net: net
+      };
+    });
+
+    lastCsvResult = {
+      dialect: parsed.dialect,
+      skippedIncome: parsed.skippedIncome,
+      totalGross: totalGross,
+      totalGst: totalGst,
+      totalNet: totalGross - totalGst,
+      categories: catMap,
+      rows: enriched
+    };
+
+    byId("csvDialectPill").textContent = "Bank Dialect: " + parsed.dialect;
+    byId("csvCountVal").textContent = String(enriched.length);
+    byId("csvSkippedSub").textContent = parsed.skippedIncome + " credit/income rows skipped";
+    byId("csvGrossVal").textContent = formatAud(totalGross);
+    byId("csvGstVal").textContent = formatAud(totalGst);
+    byId("csvGstModeSub").textContent = p.gstRegistered ? "GST Registered (1/11th)" : "Not GST Registered ($0.00)";
+    byId("csvNetVal").textContent = formatAud(totalGross - totalGst);
+
+    var catNames = Object.keys(catMap);
+    if (!catNames.length) {
+      byId("csvCatBody").innerHTML = '<tr><td colspan="5" class="muted">No outgoing expenses found in this CSV.</td></tr>';
+      byId("csvRowBody").innerHTML = '<tr><td colspan="5" class="muted">No expense rows parsed.</td></tr>';
+      return;
+    }
+
+    byId("csvCatBody").innerHTML = catNames.map(function (name) {
+      var c = catMap[name];
+      return (
+        "<tr>" +
+        "<td><strong>" + escapeHtml(name) + "</strong></td>" +
+        '<td class="num">' + c.count + "</td>" +
+        '<td class="num">' + formatAud(c.gross) + "</td>" +
+        '<td class="num">' + formatAud(c.gst) + "</td>" +
+        '<td class="num">' + formatAud(c.net) + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    byId("csvRowBody").innerHTML = enriched.map(function (r) {
+      return (
+        "<tr>" +
+        "<td>" + escapeHtml(r.date) + "</td>" +
+        "<td>" + escapeHtml(r.desc) + ' <span class="muted">(' + escapeHtml(r.rule) + ")</span></td>" +
+        "<td>" + escapeHtml(r.category) + "</td>" +
+        '<td class="num">' + formatAud(r.gross) + "</td>" +
+        '<td class="num">' + formatAud(r.gstCredit) + "</td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  // ---------------- Flyer & 6 Outreach Templates ----------------
+  function buildOutreachTemplates(sp) {
+    return [
+      {
+        id: "fb_marketplace",
+        filename: "01_fb_marketplace_ad.txt",
+        title: "1. FB Marketplace & Community Ad",
+        body:
+          "HEADLINE: Local Lawn Mowing, Crisp Edging, Bond Vacates & NDIS Yard Care — " + sp.suburb + " (ABN Insured)\n\n" +
+          "G'day neighbours! Local operator here from " + sp.businessName + " — based right here in " + sp.suburb + " (ABN " + sp.abn + ").\n\n" +
+          "I have spots open this week across " + sp.suburb + " and surrounding suburbs:\n" +
+          "- Standard Residential Mow, Whipper-Snip, Steel-Blade Edging & Blow (from $90)\n" +
+          "- Large / Corner Block + Hedge Tidy & Green Waste Haul (from $140)\n" +
+          "- NDIS Plan-Managed & Self-Managed Yard Maintenance (from $165 — Item 04_049_0104_1_1)\n" +
+          "- 24-Hour Real Estate Bond-Vacate Full Yard Reset + Inspection Photos (from $240)\n" +
+          "- Fortnightly Street-Cluster Pass — Save 15% on repeat bookings\n\n" +
+          "Payment: Instant PayID (" + sp.phonePayId + ") | EFT (BSB " + sp.bsb + " / Acc " + sp.account + ")\n" +
+          "Invoicing: " + sp.gstStatusText + "\n" +
+          "Text or call " + sp.phonePayId + " for a fast fixed quote!"
+      },
+      {
+        id: "ndis_coordinators",
+        filename: "02_ndis_coordinators_pitch.txt",
+        title: "2. NDIS Support Coordinators & Plan Managers",
+        body:
+          "SUBJECT: NDIS House & Yard Maintenance Availability — " + sp.businessName + " (ABN " + sp.abn + ")\n\n" +
+          "Hi Support Coordination / Plan Management Team,\n\n" +
+          "I operate " + sp.businessName + " (ABN " + sp.abn + "), servicing " + sp.suburb + " and nearby areas. I currently have fortnightly and monthly capacity for NDIS Self-Managed and Plan-Managed participants requiring reliable lawn mowing, pathway edging, trip-hazard clearing, and green-waste removal.\n\n" +
+          "- NDIS Support Category: Core — Assistance with Daily Life\n" +
+          "- Support Item Code: 04_049_0104_1_1 (House and/or Yard Maintenance)\n" +
+          "- Same-Day Compliant Invoices: Participant Details, Item 04_049_0104_1_1, ABN " + sp.abn + ", PayID " + sp.phonePayId + ", EFT BSB " + sp.bsb + " / Acc " + sp.account + "\n" +
+          "- Tax Status: " + sp.gstStatusText + "\n\n" +
+          "Please reply to " + sp.bookingContact + " or text " + sp.phonePayId + " with participant suburb and frequency.\n\n" +
+          "Kind regards,\n" + sp.businessName + " | ABN " + sp.abn
+      },
+      {
+        id: "street_cluster_sms",
+        filename: "03_street_cluster_sms.txt",
+        title: "3. Street-Cluster Neighbor SMS Blitz",
+        body:
+          "Hey! It's " + sp.businessName + " (ABN " + sp.abn + "). I already have the mower, steel edger & blower unloaded in " + sp.suburb + " this week. If you want your front & back yard mowed, edged & blown clean while my trailer is on your street, I can fit you in at our discounted street-cluster rate (no travel fee). Reply YES with your street number or text " + sp.phonePayId + ". PayID (" + sp.phonePayId + ") / EFT (" + sp.bsb + " " + sp.account + ") — " + sp.gstStatusText + "."
+      },
+      {
+        id: "hipages_airtasker",
+        filename: "04_hipages_airtasker_bid.txt",
+        title: "4. HiPages / Airtasker Instant-Win Bid",
+        body:
+          "Hi there! Local " + sp.suburb + " operator here from " + sp.businessName + " (ABN " + sp.abn + ").\n\n" +
+          "I can complete this job within 24–48 hours with commercial mowing, sharp steel-blade edging, whipper-snipping, full driveway/path blower clean, and green-waste removal. Includes date-stamped before/after photos and a clean itemized invoice (" + sp.gstStatusText + ") ready for your Property Manager so your bond is protected.\n\n" +
+          "Direct SMS: " + sp.phonePayId + " | EFT: BSB " + sp.bsb + " / Acc " + sp.account
+      },
+      {
+        id: "real_estate_followup",
+        filename: "05_real_estate_agency_followup.txt",
+        title: "5. Real Estate Agency / PM Follow-Up",
+        body:
+          "SUBJECT: Priority 24hr Bond-Vacate & Yard Maintenance Slots — " + sp.businessName + "\n\n" +
+          "Hi Property Management Team,\n\n" +
+          "Quick heads-up from " + sp.businessName + " (" + sp.suburb + " — ABN " + sp.abn + "). I have 24–48hr turnaround slots open this week for urgent tenant vacate yard resets, pre-inspection tidies, or overgrown cleanups.\n\n" +
+          "Every job includes date-stamped before/after photos + same-day invoice (" + sp.gstStatusText + "; PayID " + sp.phonePayId + " / EFT BSB " + sp.bsb + " Acc " + sp.account + ").\n\n" +
+          "Reply to " + sp.bookingContact + " or text the property address to " + sp.phonePayId + " for an instant fixed quote."
+      },
+      {
+        id: "recurring_pitch",
+        filename: "06_recurring_maintenance_pitch.txt",
+        title: "6. Recurring Maintenance Pitch (Save 15%)",
+        body:
+          "SUBJECT: Lock In Fortnightly Care & Save 15% — " + sp.businessName + "\n\n" +
+          "Hi there,\n\n" +
+          "Thanks for supporting " + sp.businessName + " (" + sp.suburb + " — ABN " + sp.abn + ")! If you'd like to keep your lawns sharp year-round without chasing quotes, I have recurring fortnightly & 4-weekly route spots open.\n\n" +
+          "- Priority route day (weather permitting)\n" +
+          "- 15% off standard one-off call-out rates\n" +
+          "- Consistent mowing, steel-blade edging, snip & blower clean\n" +
+          "- Simple invoicing (" + sp.gstStatusText + ") via PayID (" + sp.phonePayId + ") or EFT (BSB " + sp.bsb + " / Acc " + sp.account + ")\n\n" +
+          "Reply FORTNIGHTLY or MONTHLY, or text " + sp.phonePayId + " to lock in your spot!\nCheers,\n" + sp.businessName
+      }
+    ];
+  }
+
+  function refreshFlyerAndTemplates() {
+    var sp = getSubstitutedProfile();
+    byId("flyerSuburbBadge").textContent = sp.suburb;
+    byId("flyerAbnBadge").textContent = sp.abn;
+    byId("flyerBizTitle").textContent = sp.businessName;
+    byId("flyerPrevTagline").textContent = byId("flyerTagline").value;
+    byId("flyerSuburbText").textContent = sp.suburb;
+    byId("flyerGstBadge").textContent = sp.gstStatusText;
+    byId("flyerPhoneText").textContent = sp.phonePayId;
+    byId("flyerBsbText").textContent = sp.bsb;
+    byId("flyerAccText").textContent = sp.account;
+
+    byId("prevTier1Title").textContent = byId("tier1Title").value;
+    byId("prevTier1Price").textContent = byId("tier1Price").value;
+    byId("prevTier1Desc").textContent = byId("tier1Desc").value;
+
+    byId("prevTier2Title").textContent = byId("tier2Title").value;
+    byId("prevTier2Price").textContent = byId("tier2Price").value;
+    byId("prevTier2Desc").textContent = byId("tier2Desc").value;
+
+    byId("prevTier3Title").textContent = byId("tier3Title").value;
+    byId("prevTier3Price").textContent = byId("tier3Price").value;
+    byId("prevTier3Desc").textContent = byId("tier3Desc").value;
+
+    byId("prevTier4Title").textContent = byId("tier4Title").value;
+    byId("prevTier4Price").textContent = byId("tier4Price").value;
+    byId("prevTier4Desc").textContent = byId("tier4Desc").value;
+
+    byId("flyerPrevPromo").textContent = byId("flyerPromo").value;
+    byId("flyerFootBiz").textContent = sp.businessName;
+    byId("flyerFootAbn").textContent = sp.abn;
+    byId("flyerFootPhone").textContent = sp.phonePayId;
+    byId("flyerFootBsb").textContent = sp.bsb;
+    byId("flyerFootAcc").textContent = sp.account;
+    byId("flyerFootBooking").textContent = sp.bookingContact;
+    byId("flyerFootGst").textContent = sp.gstRegistered ? "GST Registered (1/11th)" : "No GST Charged";
+
+    var templates = buildOutreachTemplates(sp);
+    var grid = byId("outreachTemplatesGrid");
+    var unlocked = isPro();
+    grid.innerHTML = templates.map(function (t, idx) {
+      var locked = !unlocked && idx > 0;
+      var btnsHtml = locked
+        ? '<button type="button" class="btn btn-sm tpl-unlock" style="background:#f59e0b;color:#111827;">&#128274; Unlock Pro</button>'
+        : '<button type="button" class="btn btn-sm tpl-copy" data-idx="' + idx + '">Copy</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm tpl-dl" data-idx="' + idx + '">.txt</button>';
+      return (
+        '<div class="template-card' + (locked ? " locked" : "") + '">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">' +
+        '<strong style="font-size:0.9rem; color:#34d399;">' + escapeHtml(t.title) + "</strong>" +
+        '<div class="btn-row">' + btnsHtml + "</div></div>" +
+        '<textarea readonly id="tplArea_' + idx + '">' + escapeHtml(t.body) + "</textarea>" +
+        "</div>"
+      );
+    }).join("");
+
+    grid.querySelectorAll(".tpl-unlock").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openProUpgrade("Templates #2–#6 unlock with Aussie Tradie Pro.");
+      });
+    });
+    grid.querySelectorAll(".tpl-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var area = byId("tplArea_" + btn.dataset.idx);
+        copyText(area.value);
+      });
+    });
+    grid.querySelectorAll(".tpl-dl").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tpl = templates[Number(btn.dataset.idx)];
+        downloadBlob(tpl.filename, tpl.body, "text/plain;charset=utf-8");
+      });
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied template to clipboard.");
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied template to clipboard.");
+    } catch (e) {
+      showToast("Copy blocked by browser; select text manually.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function downloadBlob(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function refreshAllViews() {
+    updateHeaderPills();
+    refreshCalculator();
+    renderInvoiceLineEditors();
+    refreshInvoicePreview();
+    if (lastCsvRawText) analyzeAndRenderCsv(lastCsvRawText);
+    refreshFlyerAndTemplates();
+  }
+
+  // ---------------- Event Wiring ----------------
+  function init() {
+    byId("invDate").value = new Date().toISOString().slice(0, 10);
+    loadProfileFromStorage();
+
+    // Profile auto-save & live propagation
+    [
+      "profileBusinessName", "profileAbn", "profilePhonePayId",
+      "profileBsb", "profileAccount", "profileSuburb",
+      "profileBookingContact", "profileGstRegistered"
+    ].forEach(function (id) {
+      var el = byId(id);
+      el.addEventListener(el.type === "checkbox" ? "change" : "input", function () {
+        saveProfileToStorage(false);
+        refreshAllViews();
+      });
+    });
+
+    byId("saveProfileBtn").addEventListener("click", function () {
+      saveProfileToStorage(true);
+      refreshAllViews();
+    });
+    byId("resetProfileBtn").addEventListener("click", resetProfilePlaceholders);
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        byId(btn.dataset.tab).classList.add("active");
+        document.body.dataset.printTarget = btn.dataset.print || "invoice";
+      });
+    });
+
+    // Calculator listeners
+    byId("calcGrossInput").addEventListener("input", refreshCalculator);
+    document.querySelectorAll(".preset-gross").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        byId("calcGrossInput").value = btn.dataset.amount;
+        byId("calcDescInput").value = btn.dataset.desc;
+        refreshCalculator();
+      });
+    });
+    byId("applyQuoteBtn").addEventListener("click", function () {
+      var baseCents = parseToCents(byId("quoteTier").value);
+      var mult = parseFloat(byId("quoteCond").value) || 1.0;
+      var addonCents = parseToCents(byId("quoteAddon").value);
+      var grossCents = Math.round(baseCents * mult) + addonCents;
+      byId("calcGrossInput").value = (grossCents / 100).toFixed(2);
+      byId("calcDescInput").value = "Yard Maintenance Quote";
+      refreshCalculator();
+      showToast("Yard quote applied: " + formatAud(grossCents));
+    });
+    byId("logSplitBtn").addEventListener("click", function () {
+      var grossCents = parseToCents(byId("calcGrossInput").value);
+      if (grossCents <= 0) return showToast("Enter a positive gross amount.");
+      appendLedgerEntry(grossCents, byId("calcDescInput").value.trim());
+    });
+    byId("exportLedgerBtn").addEventListener("click", function () {
+      var rows = loadLedgerRows();
+      if (!rows.length) return showToast("Session ledger is empty.");
+      var lines = ["timestamp,description,gst_mode,gross_aud,gst_aud,net_aud,operating_scale_aud,personal_draw_aud,asset_reserve_aud"];
+      rows.forEach(function (r) {
+        lines.push([
+          '"' + r.ts + '"',
+          '"' + String(r.desc).replace(/"/g, '""') + '"',
+          '"' + r.gstMode + '"',
+          (r.gross / 100).toFixed(2),
+          (r.gst / 100).toFixed(2),
+          (r.net / 100).toFixed(2),
+          (r.opScale / 100).toFixed(2),
+          (r.personalDraw / 100).toFixed(2),
+          (r.assetReserve / 100).toFixed(2)
+        ].join(","));
+      });
+      downloadBlob("tradie_session_treasury_ledger.csv", lines.join("\n"), "text/csv;charset=utf-8");
+    });
+    byId("clearLedgerBtn").addEventListener("click", function () {
+      saveLedgerRows([]);
+      renderLedger();
+      showToast("Session ledger cleared.");
+    });
+
+    // Invoice listeners
+    [
+      "invNumber", "invDate", "invTerms", "invStatus",
+      "invClientName", "invClientContact", "invNdisEnabled",
+      "invNdisParticipant", "invNdisPlanManager", "invNdisItemCode", "invNdisCategory"
+    ].forEach(function (id) {
+      var el = byId(id);
+      el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", refreshInvoicePreview);
+    });
+    byId("addInvLineBtn").addEventListener("click", function () {
+      invoiceLines.push({ desc: "Additional Yard Service / Materials", qty: 1, unitPrice: "50.00" });
+      renderInvoiceLineEditors();
+      refreshInvoicePreview();
+    });
+    byId("presetNdisLineBtn").addEventListener("click", function () {
+      invoiceLines.push({ desc: "NDIS 04_049_0104_1_1 House & Yard Maintenance", qty: 1, unitPrice: "165.00" });
+      renderInvoiceLineEditors();
+      refreshInvoicePreview();
+    });
+    byId("presetVacateLineBtn").addEventListener("click", function () {
+      invoiceLines.push({ desc: "24hr End-of-Lease Bond-Vacate Full Yard Reset", qty: 1, unitPrice: "240.00" });
+      renderInvoiceLineEditors();
+      refreshInvoicePreview();
+    });
+    byId("printInvoiceBtn").addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("Watermark-free ATO/NDIS invoice printing unlocks in Pro Edition.");
+        return;
+      }
+      document.body.dataset.printTarget = "invoice";
+      window.print();
+    });
+    byId("logInvoiceLedgerBtn").addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("Logging invoices straight to your Treasury Ledger unlocks in Pro Edition.");
+        return;
+      }
+      var calc = computeInvoiceTotals();
+      if (calc.totalGross <= 0) return showToast("Invoice total must be greater than $0.00.");
+      appendLedgerEntry(calc.totalGross, "Invoice " + (byId("invNumber").value.trim() || "INV"));
+    });
+
+    // CSV dropzone & scanner listeners
+    var dz = byId("csvDropzone");
+    var fileIn = byId("csvFileInput");
+    dz.addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("Sample CSV demo is free! Unlock Pro to scan your own ANZ/CBA/NAB/Westpac CSVs.");
+        return;
+      }
+      fileIn.click();
+    });
+    dz.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (!isPro()) {
+          openProUpgrade("Sample CSV demo is free! Unlock Pro to scan your own bank CSV files.");
+          return;
+        }
+        fileIn.click();
+      }
+    });
+    dz.addEventListener("dragover", function (ev) { ev.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+    dz.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      dz.classList.remove("dragover");
+      if (!isPro()) {
+        openProUpgrade("Unlock Pro to scan dropped bank statement CSV files.");
+        return;
+      }
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { analyzeAndRenderCsv(String(reader.result || "")); showToast("Scanned CSV: " + f.name); };
+      reader.readAsText(f);
+    });
+    fileIn.addEventListener("change", function () {
+      if (!isPro()) {
+        fileIn.value = "";
+        openProUpgrade("Unlock Pro to scan your own bank statement CSV files.");
+        return;
+      }
+      var f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { analyzeAndRenderCsv(String(reader.result || "")); showToast("Scanned CSV: " + f.name); };
+      reader.readAsText(f);
+    });
+    byId("loadSampleCsvBtn").addEventListener("click", function () {
+      analyzeAndRenderCsv(SAMPLE_CSV_TEXT);
+      showToast("Loaded 15 synthetic Australian tradie expenses.");
+    });
+    byId("csvBankFeeGstFree").addEventListener("change", function () {
+      if (lastCsvRawText) analyzeAndRenderCsv(lastCsvRawText);
+    });
+    byId("exportCsvSummaryBtn").addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("BAS CSV expense summary export unlocks in Pro Edition.");
+        return;
+      }
+      if (!lastCsvResult || !lastCsvResult.rows.length) {
+        return showToast("Load or drop a CSV first.");
+      }
+      var lines = ["date,category,description,gst_rule,gross_aud,gst_credit_aud,net_ex_gst_aud"];
+      lastCsvResult.rows.forEach(function (r) {
+        lines.push([
+          '"' + String(r.date).replace(/"/g, '""') + '"',
+          '"' + String(r.category).replace(/"/g, '""') + '"',
+          '"' + String(r.desc).replace(/"/g, '""') + '"',
+          '"' + String(r.rule).replace(/"/g, '""') + '"',
+          (r.gross / 100).toFixed(2),
+          (r.gstCredit / 100).toFixed(2),
+          (r.net / 100).toFixed(2)
+        ].join(","));
+      });
+      downloadBlob("au_tradie_gst_expense_summary.csv", lines.join("\n"), "text/csv;charset=utf-8");
+    });
+
+    // Flyer & Marketing listeners
+    [
+      "flyerTagline", "flyerPromo",
+      "tier1Title", "tier1Price", "tier1Desc",
+      "tier2Title", "tier2Price", "tier2Desc",
+      "tier3Title", "tier3Price", "tier3Desc",
+      "tier4Title", "tier4Price", "tier4Desc"
+    ].forEach(function (id) {
+      byId(id).addEventListener("input", refreshFlyerAndTemplates);
+    });
+    byId("printFlyerBtn").addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("A4 Flyer PDF printing unlocks in Pro Edition.");
+        return;
+      }
+      document.body.dataset.printTarget = "flyer";
+      window.print();
+    });
+    byId("downloadFlyerBtn").addEventListener("click", function () {
+      if (!isPro()) {
+        openProUpgrade("Standalone A4 Flyer HTML downloads unlock in Pro Edition.");
+        return;
+      }
+      var sheetHtml = byId("printableFlyerSheet").outerHTML;
+      var fullDoc =
+        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>" +
+        "<title>Printable Tradie A4 Flyer</title>" +
+        "<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#fff;margin:1rem;}" +
+        ".paper-preview{max-width:820px;margin:0 auto;border:3px solid #059669;border-radius:12px;padding:1.5rem;}" +
+        ".paper-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;border-bottom:3px solid #059669;padding-bottom:.85rem;margin-bottom:1rem;}" +
+        ".paper-badge{display:inline-block;border-radius:999px;padding:.25rem .68rem;font-size:.78rem;font-weight:800;}" +
+        ".flyer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0;}" +
+        ".flyer-tier{border:2px solid #cbd5e1;border-radius:10px;padding:.85rem;background:#f8fafc;}" +
+        ".flyer-price{float:right;font-size:1.25rem;font-weight:900;color:#059669;}" +
+        ".flyer-promo{background:#ecfdf5;border:2px dashed #059669;border-radius:10px;padding:.8rem 1rem;font-size:.88rem;color:#064e3b;margin-bottom:1rem;}" +
+        ".flyer-footer{background:#0f172a;color:#f8fafc;border-radius:10px;padding:1rem 1.15rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.85rem;}" +
+        "@page{size:A4 portrait;margin:12mm;}</style></head><body>" +
+        sheetHtml + "</body></html>";
+      downloadBlob("my_business_a4_flyer.html", fullDoc, "text/html;charset=utf-8");
+    });
+
+    // Pro Upgrade triggers & PWA Install
+    byId("unlockProBtn").addEventListener("click", function () { openProUpgrade(); });
+    document.querySelectorAll("[data-open-upgrade]").forEach(function (el) {
+      el.addEventListener("click", function () { openProUpgrade(); });
+    });
+
+    var deferredInstall = null;
+    var installBtn = byId("installPwaBtn");
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault();
+      deferredInstall = ev;
+      if (installBtn) installBtn.style.display = "inline-flex";
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", function () {
+        if (!deferredInstall) return;
+        deferredInstall.prompt();
+        deferredInstall = null;
+        installBtn.style.display = "none";
+      });
+    }
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+
+    renderLedger();
+    refreshAllViews();
+    if (window.BubbaProLicense) {
+      window.BubbaProLicense.handleLaunchParams({
+        product: "tradie",
+        title: "Aussie Tradie GST & NDIS Pro",
+        onUnlock: function () { refreshProUi(); },
+        onDeactivate: function () { refreshProUi(); }
+      });
+    }
+    refreshProUi();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>Bubba's Beats — SP-1200 Studio // Free + Pro Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <script src="./pro_license.js"></script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --chassis: #151921;
+      --panel: #1b212c;
+      --panel-hi: #222938;
+      --border: #2e384b;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --emerald: #10b981;
+      --rose: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #171d28 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 2.5rem;
+    }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .topbar {
+      background: rgba(11, 13, 16, 0.94);
+      border-bottom: 2px solid var(--amber);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .spec-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--cyan);
+    }
+    .pill.amber { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: var(--amber-dim); }
+    .pill.green { color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 1.2rem; display: grid; gap: 1.15rem; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.15rem; align-items: start; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--chassis);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .card-head h2 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+    }
+    .subnote { font-size: 0.76rem; color: var(--muted); }
+
+    .deck {
+      background: #0d1016;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .deck-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .deck-now { font-weight: 700; color: #fff; font-size: 0.92rem; }
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+    audio { width: 100%; height: 38px; border-radius: 6px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.06s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); background: var(--panel-hi); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { border-color: var(--amber); background: var(--amber-dim); color: #fff; }
+    .btn.primary.active, .btn.primary:hover { background: var(--amber); color: #090b0f; }
+    .btn.active-filter { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
+    .btn.pro-btn { border-color: var(--amber); background: var(--amber); color: #111827; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+
+    .loop-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .loop-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.62rem 0.75rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .loop-row:hover { border-color: var(--cyan); background: var(--panel-hi); }
+    .loop-row.playing { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .loop-row.locked-row { opacity: 0.86; border-style: dashed; }
+    body.is-pro .loop-row.locked-row { opacity: 1; border-style: solid; }
+    body.is-pro .pro-only-tag { display: none; }
+    .loop-row.hidden { display: none; }
+    .loop-play-tag {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      color: var(--amber);
+      font-weight: 800;
+    }
+    .loop-row.playing .loop-play-tag { background: var(--amber); color: #090b0f; border-color: var(--amber); }
+    .loop-name { font-size: 0.83rem; font-weight: 700; color: #f8fafc; word-break: break-word; }
+    .loop-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+    .loop-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; }
+
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.62rem;
+    }
+    @media (max-width: 540px) { .pad-grid { grid-template-columns: repeat(2, 1fr); } }
+    .pad {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      min-height: 92px;
+      padding: 0.62rem;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #242b38 0%, #171c25 100%);
+      border: 2px solid #334155;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.05s, border-color 0.08s, box-shadow 0.08s;
+    }
+    .pad:hover { border-color: var(--cyan); }
+    .pad.hit {
+      transform: scale(0.97);
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.55) inset, 0 0 12px rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, #3b2d15 0%, #1e1810 100%);
+    }
+    .pad-top { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem; }
+    .pad-hotkey {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      background: #0a0d12;
+      border: 1px solid var(--border);
+      color: var(--amber);
+    }
+    .pad-cat {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+    }
+    .pad-title { font-size: 0.82rem; font-weight: 700; margin-top: 0.45rem; color: #fff; }
+    .pad-info { font-size: 0.68rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .seq-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .seq-bar label { font-size: 0.76rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.35rem; }
+    .seq-bar input[type="number"], .seq-bar input[type="text"], .seq-bar select {
+      background: #0b0e14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.32rem 0.5rem;
+      font-size: 0.78rem;
+    }
+    .seq-rows { display: flex; flex-direction: column; gap: 0.42rem; overflow-x: auto; }
+    .seq-row {
+      display: grid;
+      grid-template-columns: 120px repeat(16, minmax(22px, 1fr));
+      gap: 0.28rem;
+      align-items: center;
+      min-width: 560px;
+    }
+    .seq-label { font-size: 0.74rem; font-weight: 700; color: var(--cyan); }
+    .step-cell {
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #0b0e14;
+      cursor: pointer;
+    }
+    .step-cell.beat-start { border-left: 2px solid #475569; }
+    .step-cell.on { background: var(--amber); border-color: #fde68a; }
+    .step-cell.now { outline: 2px solid var(--emerald); outline-offset: 1px; }
+
+    .pro-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 10px;
+      font-size: 0.83rem;
+      color: #fde68a;
+    }
+    body.is-pro .pro-banner { display: none; }
+
+    .cert-box {
+      background: #0d1118;
+      border: 2px solid var(--emerald);
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #d1fae5;
+    }
+    .cert-box.locked {
+      border-style: dashed;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0.6rem 1rem;
+    }
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .topbar, .grid-2, #sequencerSection, .footer, .no-print { display: none !important; }
+      #licenseSection { border: none !important; box-shadow: none !important; background: #fff !important; color: #000 !important; }
+      .cert-box { background: #fff !important; color: #000 !important; border: 2px solid #059669 !important; }
+    }
+  </style>
+</head>
+<body data-lcp-prerendered="true">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-title">Bubba's Beats // SP-1200 Producer Studio</div>
+      <div class="brand-sub">3 Free Audition Loops &bull; Offline 12-Bit WebAudio Drum Synth &bull; 16-Step Swing Sequencer</div>
+    </div>
+    <div class="spec-pills">
+      <span class="pill green" id="audioEngineBadge">12-Bit Synth Ready</span>
+      <span class="pill amber" id="licenseBadge">FREE STUDIO</span>
+      <button type="button" class="btn pro-btn" id="unlockProBtn">&#9889; Unlock Pro (A$29)</button>
+      <button type="button" class="btn" id="installPwaBtn" style="display:none;">Install App</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="pro-banner" id="studioProBanner">
+      <span>&#128274; <strong>Free Edition Active:</strong> Jam live on all 16 synthesized SP-1200 pads &amp; 3 audition loops free forever. Pro unlocks custom <code>.WAV</code> beat export, custom pattern saving, and the Commercial Sync License Certificate.</span>
+      <button type="button" class="btn pro-btn" data-open-upgrade="1">Unlock Pro — A$29</button>
+    </div>
+
+    <section class="grid-2">
+      <!-- LEFT: 3 FREE AUDITION LOOPS + 7 PRO STUDIO TRACKS -->
+      <article class="card">
+        <div class="card-head">
+          <h2>01. Audition &amp; Pro Studio Loops</h2>
+          <span class="subnote">3 Free Audition Previews &bull; 7 Studio Kit Tracks (Pro)</span>
+        </div>
+
+        <div class="deck">
+          <div class="deck-title-row">
+            <div class="deck-now" id="activeLoopTitle">Loop 01 — 90 BPM Concrete Groove</div>
+            <div class="spec-pills">
+              <span class="pill amber" id="activeLoopBpm">90 BPM</span>
+              <span class="pill" id="activeLoopKey">A minor</span>
+            </div>
+          </div>
+          <audio id="loopAudio" controls preload="metadata" loop src="./previews/preview_01_90bpm_concrete_groove.wav"></audio>
+          <div class="deck-controls">
+            <button type="button" class="btn primary" id="deckToggleBtn">Play / Pause</button>
+            <button type="button" class="btn" id="deckPrevBtn">Prev Free Loop</button>
+            <button type="button" class="btn" id="deckNextBtn">Next Free Loop</button>
+            <button type="button" class="btn active-filter" id="deckRepeatBtn">Repeat: ON</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="loopFilterBar">
+          <button type="button" class="btn active-filter" data-filter="all">All (10)</button>
+          <button type="button" class="btn" data-filter="free">Free Previews (3)</button>
+          <button type="button" class="btn" data-filter="88-90">88–90 BPM (5)</button>
+          <button type="button" class="btn" data-filter="91-94">91–94 BPM (5)</button>
+          <button type="button" class="btn" data-filter="rhodes">Rhodes Chops (4)</button>
+        </div>
+
+        <div class="loop-list" id="loopList">
+          <div class="loop-row playing" data-locked="0" data-file="./previews/preview_01_90bpm_concrete_groove.wav" data-title="Loop 01 — 90 BPM Concrete Groove" data-bpm="90" data-key="A minor" data-rhodes="0">
+            <div class="loop-play-tag">01</div>
+            <div>
+              <div class="loop-name">Loop 01 — 90 BPM Concrete Groove (Free Audition)</div>
+              <div class="loop-meta">Drum &amp; Sub Loop &bull; 4 Bars &bull; 10.67s &bull; 44.1kHz 16-Bit</div>
+            </div>
+            <div class="loop-badges"><span class="pill green">FREE</span><span class="pill amber">90 BPM</span><span class="pill">Am</span></div>
+          </div>
+
+          <div class="loop-row" data-locked="0" data-file="./previews/preview_02_90bpm_golden_nonce.wav" data-title="Loop 02 — 90 BPM Golden Nonce" data-bpm="90" data-key="C minor" data-rhodes="0">
+            <div class="loop-play-tag">02</div>
+            <div>
+              <div class="loop-name">Loop 02 — 90 BPM Golden Nonce (Free Audition)</div>
+              <div class="loop-meta">Drum &amp; Sub Loop &bull; 4 Bars &bull; 10.67s &bull; 44.1kHz 16-Bit</div>
+            </div>
+            <div class="loop-badges"><span class="pill green">FREE</span><span class="pill amber">90 BPM</span><span class="pill">Cm</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 03 — Livingston Creek Boom-Bap" data-bpm="92" data-key="G minor" data-rhodes="0">
+            <div class="loop-play-tag">03</div>
+            <div>
+              <div class="loop-name">Loop 03 — Livingston Creek Boom-Bap</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.43s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">92 BPM</span><span class="pill">Gm</span></div>
+          </div>
+
+          <div class="loop-row" data-locked="0" data-file="./previews/preview_03_92bpm_dusty_rhodes.wav" data-title="Loop 04 — 92 BPM Dusty Rhodes Fm9" data-bpm="92" data-key="F minor" data-rhodes="1">
+            <div class="loop-play-tag">04</div>
+            <div>
+              <div class="loop-name">Loop 04 — 92 BPM Dusty Rhodes Fm9 (Free Audition)</div>
+              <div class="loop-meta">Rhodes &amp; Boom-Bap Loop &bull; 4 Bars &bull; 10.43s &bull; 44.1kHz 16-Bit</div>
+            </div>
+            <div class="loop-badges"><span class="pill green">FREE</span><span class="pill amber">92 BPM</span><span class="pill green">Rhodes</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 05 — Midnight Vinyl Rhodes Cm7" data-bpm="88" data-key="C minor" data-rhodes="1">
+            <div class="loop-play-tag">05</div>
+            <div>
+              <div class="loop-name">Loop 05 — Midnight Vinyl Rhodes Cm7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.91s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">88 BPM</span><span class="pill green">Rhodes</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 06 — Subway Sub Bass Dm7" data-bpm="89" data-key="D minor" data-rhodes="0">
+            <div class="loop-play-tag">06</div>
+            <div>
+              <div class="loop-name">Loop 06 — Subway Sub Bass Dm7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.79s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">89 BPM</span><span class="pill">Dm</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 07 — Golden Era Break Am7" data-bpm="90" data-key="A minor" data-rhodes="0">
+            <div class="loop-play-tag">07</div>
+            <div>
+              <div class="loop-name">Loop 07 — Golden Era Break Am7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.67s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">90 BPM</span><span class="pill">Am</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 08 — Amber Tape Chords Gm7" data-bpm="91" data-key="G minor" data-rhodes="1">
+            <div class="loop-play-tag">08</div>
+            <div>
+              <div class="loop-name">Loop 08 — Amber Tape Chords Gm7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.55s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">91 BPM</span><span class="pill green">Rhodes</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 09 — Crate Digger Swing Ebm7" data-bpm="93" data-key="Eb minor" data-rhodes="0">
+            <div class="loop-play-tag">09</div>
+            <div>
+              <div class="loop-name">Loop 09 — Crate Digger Swing Ebm7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.32s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">93 BPM</span><span class="pill">Ebm</span></div>
+          </div>
+
+          <div class="loop-row locked-row" data-locked="1" data-title="Loop 10 — Basement Bounce Bbm7" data-bpm="94" data-key="Bb minor" data-rhodes="1">
+            <div class="loop-play-tag">10</div>
+            <div>
+              <div class="loop-name">Loop 10 — Basement Bounce Bbm7</div>
+              <div class="loop-meta">Full Studio WAV Pack Track &bull; 4 Bars &bull; 10.21s</div>
+            </div>
+            <div class="loop-badges"><span class="pill amber pro-only-tag">&#128274; PRO</span><span class="pill amber">94 BPM</span><span class="pill green">Rhodes</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT: 16-PAD SYNTHESIZED SP-1200 MATRIX -->
+      <article class="card">
+        <div class="card-head">
+          <h2>02. 16-Pad 12-Bit Synth Matrix (Free)</h2>
+          <span class="subnote">Tap pads or keys: <code>1-4</code> <code>Q-R</code> <code>A-F</code> <code>Z-V</code></span>
+        </div>
+
+        <div class="pad-grid" id="padGrid">
+          <button type="button" class="pad" data-id="kick_crunch" data-key="1">
+            <div class="pad-top"><span class="pad-hotkey">1</span><span class="pad-cat">KICK</span></div>
+            <div class="pad-title">Crunch Kick</div>
+            <div class="pad-info">26kHz &bull; 12-Bit DSP</div>
+          </button>
+          <button type="button" class="pad" data-id="kick_sub" data-key="2">
+            <div class="pad-top"><span class="pad-hotkey">2</span><span class="pad-cat">KICK</span></div>
+            <div class="pad-title">Sub Thump Kick</div>
+            <div class="pad-info">F1 Drop &bull; 0.34s</div>
+          </button>
+          <button type="button" class="pad" data-id="kick_break" data-key="3">
+            <div class="pad-top"><span class="pad-hotkey">3</span><span class="pad-cat">KICK</span></div>
+            <div class="pad-title">Dusty Break Kick</div>
+            <div class="pad-info">G1 Snap &bull; 0.26s</div>
+          </button>
+          <button type="button" class="pad" data-id="snare_snap" data-key="4">
+            <div class="pad-top"><span class="pad-hotkey">4</span><span class="pad-cat">SNARE</span></div>
+            <div class="pad-title">12-Bit Snap Snare</div>
+            <div class="pad-info">D3 Crack &bull; 0.22s</div>
+          </button>
+
+          <button type="button" class="pad" data-id="snare_rim" data-key="Q">
+            <div class="pad-top"><span class="pad-hotkey">Q</span><span class="pad-cat">SNARE</span></div>
+            <div class="pad-title">Crispy Rim Snare</div>
+            <div class="pad-info">Tight Wood &bull; 0.24s</div>
+          </button>
+          <button type="button" class="pad" data-id="clap_stack" data-key="W">
+            <div class="pad-top"><span class="pad-hotkey">W</span><span class="pad-cat">CLAP</span></div>
+            <div class="pad-title">Vintage Stack Clap</div>
+            <div class="pad-info">Triple Burst &bull; 0.26s</div>
+          </button>
+          <button type="button" class="pad" data-id="hat_closed" data-key="E">
+            <div class="pad-top"><span class="pad-hotkey">E</span><span class="pad-cat">HAT</span></div>
+            <div class="pad-title">Closed Hat 12-Bit</div>
+            <div class="pad-info">Tight 7.5kHz &bull; 0.07s</div>
+          </button>
+          <button type="button" class="pad" data-id="hat_open" data-key="R">
+            <div class="pad-top"><span class="pad-hotkey">R</span><span class="pad-cat">HAT</span></div>
+            <div class="pad-title">Open Hat 12-Bit</div>
+            <div class="pad-info">Wash &bull; 0.26s</div>
+          </button>
+
+          <button type="button" class="pad" data-id="perc_rim" data-key="A">
+            <div class="pad-top"><span class="pad-hotkey">A</span><span class="pad-cat">PERC</span></div>
+            <div class="pad-title">Wood Rimshot</div>
+            <div class="pad-info">A4 Knock &bull; 0.11s</div>
+          </button>
+          <button type="button" class="pad" data-id="perc_shaker" data-key="S">
+            <div class="pad-top"><span class="pad-hotkey">S</span><span class="pad-cat">PERC</span></div>
+            <div class="pad-title">12-Bit Shaker</div>
+            <div class="pad-info">Swell &bull; 0.14s</div>
+          </button>
+          <button type="button" class="pad" data-id="perc_tom" data-key="D">
+            <div class="pad-top"><span class="pad-hotkey">D</span><span class="pad-cat">PERC</span></div>
+            <div class="pad-title">Lo-Fi Floor Tom</div>
+            <div class="pad-info">C2 Sweep &bull; 0.30s</div>
+          </button>
+          <button type="button" class="pad" data-id="perc_crash" data-key="F">
+            <div class="pad-top"><span class="pad-hotkey">F</span><span class="pad-cat">PERC</span></div>
+            <div class="pad-title">Dusty Crash Cymbal</div>
+            <div class="pad-info">Metallic &bull; 0.85s</div>
+          </button>
+
+          <button type="button" class="pad" data-id="sub_a1" data-key="Z">
+            <div class="pad-top"><span class="pad-hotkey">Z</span><span class="pad-cat">SUB</span></div>
+            <div class="pad-title">Warm Sub Bass A1</div>
+            <div class="pad-info">55 Hz &bull; 0.65s</div>
+          </button>
+          <button type="button" class="pad" data-id="sub_c2" data-key="X">
+            <div class="pad-top"><span class="pad-hotkey">X</span><span class="pad-cat">SUB</span></div>
+            <div class="pad-title">Crunch Sub Bass C2</div>
+            <div class="pad-info">65.4 Hz &bull; 0.60s</div>
+          </button>
+          <button type="button" class="pad" data-id="chord_fm9" data-key="C">
+            <div class="pad-top"><span class="pad-hotkey">C</span><span class="pad-cat">CHORD</span></div>
+            <div class="pad-title">Rhodes Fm9 Stab</div>
+            <div class="pad-info">Fm9 &bull; 1.00s</div>
+          </button>
+          <button type="button" class="pad" data-id="chord_cm7" data-key="V">
+            <div class="pad-top"><span class="pad-hotkey">V</span><span class="pad-cat">CHORD</span></div>
+            <div class="pad-title">Rhodes Cm7 Stab</div>
+            <div class="pad-info">Cm7 &bull; 1.00s</div>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 16-STEP SWING SEQUENCER + PRO PATTERN SAVE & WAV EXPORT -->
+    <section class="card" id="sequencerSection">
+      <div class="card-head">
+        <h2>03. 16-Step Swing Pattern Sequencer &amp; Beat Exporter</h2>
+        <span class="subnote">Live playing is Free &bull; Save Patterns &amp; 16-Bit .WAV Export unlock in Pro</span>
+      </div>
+      <div class="seq-bar">
+        <button type="button" class="btn primary" id="seqPlayBtn">Start Sequencer</button>
+        <label>BPM: <input type="number" id="seqBpm" min="75" max="115" value="90" style="width:68px;" /></label>
+        <label>Swing %: <input type="number" id="seqSwing" min="50" max="70" value="62" style="width:68px;" /></label>
+        <label>Preset:
+          <select id="seqPreset">
+            <option value="concrete">90 BPM Concrete Groove</option>
+            <option value="rhodes">92 BPM Dusty Rhodes Pocket</option>
+            <option value="midnight">88 BPM Midnight Sub Bounce</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="seqClearBtn">Clear Grid</button>
+        <button type="button" class="btn pro-btn" id="exportWavBtn">Export 2-Bar Beat (.WAV) <span class="pro-only-tag">[PRO]</span></button>
+      </div>
+      <div class="seq-bar" style="border-top:1px solid var(--border); padding-top:0.65rem;">
+        <input type="text" id="patternNameInput" placeholder="Custom pattern name..." style="min-width:170px;" />
+        <button type="button" class="btn" id="savePatternBtn">Save Pattern <span class="pro-only-tag">[PRO]</span></button>
+        <select id="savedPatternsSel" style="min-width:170px;">
+          <option value="">-- Saved Custom Patterns --</option>
+        </select>
+        <button type="button" class="btn" id="loadPatternBtn">Load</button>
+        <button type="button" class="btn" id="deletePatternBtn">Delete</button>
+      </div>
+      <div class="seq-rows" id="seqRows"></div>
+    </section>
+
+    <!-- COMMERCIAL SYNC LICENSE CERTIFICATE -->
+    <section class="card" id="licenseSection">
+      <div class="card-head">
+        <h2>04. Pro Studio Pack &amp; Extended Commercial Sync License</h2>
+        <div class="spec-pills">
+          <button type="button" class="btn no-print" id="printLicenseBtn">Print License Certificate</button>
+        </div>
+      </div>
+      <div class="cert-box locked" id="licenseCertBox">
+        <p><strong>Free Studio Active:</strong> Enjoy unlimited browser/APK jamming on all 16 synthesized SP-1200 pads and 3 free audition previews.</p>
+        <p style="margin-top:0.45rem;">Unlock Pro (A$29) to activate 2-bar custom <code>.WAV</code> beat exports, custom pattern storage, and your personalized Extended Commercial Sync License Certificate.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Bubba's Beats (Bubba's Backyard · ABN 41 562 706 269, QLD, Australia) &bull; Offline WebAudio SP-1200 Studio
+  </footer>
+  <div class="toast" id="toastBox" role="status" aria-live="polite">Ready</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PATTERN_STORAGE_KEY = "bubba_beats_custom_patterns_v1";
+      var toastTimer = null;
+
+      function showToast(msg) {
+        var box = document.getElementById("toastBox");
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add("show");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { box.classList.remove("show"); }, 2600);
+      }
+
+      function isPro() {
+        return Boolean(window.BubbaProLicense && window.BubbaProLicense.getStatus("beats").unlocked);
+      }
+
+      function escHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function refreshProUi() {
+        var st = window.BubbaProLicense ? window.BubbaProLicense.getStatus("beats") : { unlocked: false };
+        var unlocked = Boolean(st.unlocked);
+        document.body.classList.toggle("is-pro", unlocked);
+
+        var badge = document.getElementById("licenseBadge");
+        var btn = document.getElementById("unlockProBtn");
+        var certBox = document.getElementById("licenseCertBox");
+
+        if (badge) {
+          if (unlocked && st.payload) {
+            badge.textContent = "PRO UNLOCKED · " + (st.payload.id || "VERIFIED");
+            badge.className = "pill green";
+          } else {
+            badge.textContent = "FREE STUDIO";
+            badge.className = "pill amber";
+          }
+        }
+        if (btn) {
+          btn.textContent = unlocked ? "Manage Pro Key" : "⚡ Unlock Pro (A$29)";
+          btn.className = unlocked ? "btn" : "btn pro-btn";
+        }
+        if (certBox) {
+          if (unlocked && st.payload) {
+            certBox.className = "cert-box";
+            var issuedDate = st.payload.iat ? new Date(st.payload.iat * 1000).toISOString().slice(0, 10) : "2026-11-29";
+            certBox.innerHTML =
+              "<h3 style='margin-bottom:0.45rem;color:#34d399;'>EXTENDED COMMERCIAL SYNC LICENSE CERTIFICATE</h3>" +
+              "<p><strong>Licensee:</strong> " + escHtml(st.payload.to || "Licensed Producer") + "</p>" +
+              "<p><strong>License ID:</strong> <code>" + escHtml(st.payload.id || "VERIFIED") + "</code> &bull; <strong>Scope:</strong> <code>" + escHtml(st.payload.p) + "</code> &bull; <strong>Issued:</strong> " + escHtml(issuedDate) + "</p>" +
+              "<p style='margin-top:0.45rem;'><strong>Licensor:</strong> Bubba's Beats (Bubba's Backyard, ABN 41 562 706 269, QLD, Australia)</p>" +
+              "<p style='margin-top:0.45rem;'><strong>Rights Granted:</strong> Royalty-free non-exclusive worldwide commercial license for beat releases, streaming platforms, client sync placements, and exported WAV compositions generated inside this studio.</p>";
+          } else {
+            certBox.className = "cert-box locked";
+            certBox.innerHTML =
+              "<p><strong>Free Studio Active:</strong> Enjoy unlimited live jamming on all 16 synthesized SP-1200 pads and 3 free audition previews.</p>" +
+              "<p style='margin-top:0.45rem;'>Unlock Pro (A$29) to activate 2-bar custom <code>.WAV</code> beat exports, custom pattern storage, and your personalized Extended Commercial Sync License Certificate.</p>";
+          }
+        }
+      }
+
+      function openProUpgrade(note) {
+        if (note) showToast(note);
+        if (!window.BubbaProLicense) return showToast("License module unavailable.");
+        window.BubbaProLicense.openUpgradeModal({
+          product: "beats",
+          title: "Bubba's Beats SP-1200 Studio Pro",
+          onUnlock: function () {
+            refreshProUi();
+            showToast("SP-1200 Studio Pro unlocked!");
+          },
+          onDeactivate: function () {
+            refreshProUi();
+            showToast("License key removed.");
+          }
+        });
+      }
+
+      // --- 1. Loop Audition Deck (3 Free Previews + 7 Locked Studio Rows) ---
+      var loopAudio = document.getElementById("loopAudio");
+      var activeLoopTitle = document.getElementById("activeLoopTitle");
+      var activeLoopBpm = document.getElementById("activeLoopBpm");
+      var activeLoopKey = document.getElementById("activeLoopKey");
+      var deckToggleBtn = document.getElementById("deckToggleBtn");
+      var deckPrevBtn = document.getElementById("deckPrevBtn");
+      var deckNextBtn = document.getElementById("deckNextBtn");
+      var deckRepeatBtn = document.getElementById("deckRepeatBtn");
+      var loopRows = Array.from(document.querySelectorAll(".loop-row"));
+      var filterBtns = Array.from(document.querySelectorAll("#loopFilterBar .btn"));
+      var currentLoopIndex = 0;
+
+      function selectLoop(index, autoPlay) {
+        var target = loopRows[index];
+        if (!target) return;
+        var locked = target.getAttribute("data-locked") === "1";
+        if (locked) {
+          if (!isPro()) {
+            openProUpgrade("Studio tracks #03 & #05-#10 require Pro Edition (full WAV download link on Gumroad).");
+            return;
+          }
+          showToast("Pro Active — full 26-WAV studio stems delivered in your Pro release download.");
+          var certEl = document.getElementById("licenseSection");
+          if (certEl) certEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        currentLoopIndex = index;
+        loopRows.forEach(function (row, idx) { row.classList.toggle("playing", idx === index); });
+        var file = target.getAttribute("data-file") || "";
+        var title = target.getAttribute("data-title") || file;
+        var bpm = target.getAttribute("data-bpm") || "90";
+        var key = target.getAttribute("data-key") || "";
+        if (activeLoopTitle) activeLoopTitle.textContent = title;
+        if (activeLoopBpm) activeLoopBpm.textContent = bpm + " BPM";
+        if (activeLoopKey) activeLoopKey.textContent = key;
+        if (loopAudio && file) {
+          loopAudio.src = file;
+          if (autoPlay) loopAudio.play().catch(function () {});
+        }
+      }
+
+      loopRows.forEach(function (row, idx) {
+        row.addEventListener("click", function () { selectLoop(idx, true); });
+      });
+      if (deckToggleBtn && loopAudio) {
+        deckToggleBtn.addEventListener("click", function () {
+          if (loopAudio.paused) loopAudio.play().catch(function () {});
+          else loopAudio.pause();
+        });
+      }
+      function freeVisibleIndices() {
+        var list = [];
+        loopRows.forEach(function (row, idx) {
+          if (!row.classList.contains("hidden") && row.getAttribute("data-locked") !== "1") list.push(idx);
+        });
+        return list.length ? list : [0];
+      }
+      if (deckPrevBtn) {
+        deckPrevBtn.addEventListener("click", function () {
+          var vis = freeVisibleIndices();
+          var pos = Math.max(0, vis.indexOf(currentLoopIndex));
+          selectLoop(vis[(pos - 1 + vis.length) % vis.length], true);
+        });
+      }
+      if (deckNextBtn) {
+        deckNextBtn.addEventListener("click", function () {
+          var vis = freeVisibleIndices();
+          var pos = vis.indexOf(currentLoopIndex);
+          selectLoop(vis[(pos + 1) % vis.length], true);
+        });
+      }
+      if (deckRepeatBtn && loopAudio) {
+        deckRepeatBtn.addEventListener("click", function () {
+          loopAudio.loop = !loopAudio.loop;
+          deckRepeatBtn.textContent = loopAudio.loop ? "Repeat: ON" : "Repeat: OFF";
+          deckRepeatBtn.classList.toggle("active-filter", loopAudio.loop);
+        });
+      }
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var f = btn.getAttribute("data-filter") || "all";
+          filterBtns.forEach(function (b) { b.classList.toggle("active-filter", b === btn); });
+          loopRows.forEach(function (row) {
+            var bpm = parseFloat(row.getAttribute("data-bpm") || "90");
+            var isRhodes = row.getAttribute("data-rhodes") === "1";
+            var isFree = row.getAttribute("data-locked") !== "1";
+            var show = true;
+            if (f === "free") show = isFree;
+            else if (f === "88-90") show = bpm >= 88 && bpm <= 90;
+            else if (f === "91-94") show = bpm >= 91 && bpm <= 94;
+            else if (f === "rhodes") show = isRhodes;
+            row.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      // --- 2. Offline 12-Bit SP-1200 Web Audio Synthesizer (Works Live + OfflineAudioContext) ---
+      var liveCtx = null;
+      var shaperCache = new WeakMap();
+      var noiseCache = new WeakMap();
+
+      function ensureLiveContext() {
+        if (!liveCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) liveCtx = new Ctx();
+        }
+        if (liveCtx && liveCtx.state === "suspended") {
+          liveCtx.resume().catch(function () {});
+        }
+        return liveCtx;
+      }
+
+      function get12BitCurve(steps) {
+        var n = 2048;
+        var curve = new Float32Array(n);
+        for (var i = 0; i < n; i += 1) {
+          var x = (i * 2) / n - 1;
+          curve[i] = Math.round(x * steps) / steps;
+        }
+        return curve;
+      }
+
+      function getCrunchShaper(ctx) {
+        if (shaperCache.has(ctx)) return shaperCache.get(ctx);
+        var ws = ctx.createWaveShaper();
+        ws.curve = get12BitCurve(256);
+        ws.oversample = "none";
+        shaperCache.set(ctx, ws);
+        return ws;
+      }
+
+      function getNoiseBuffer(ctx) {
+        if (noiseCache.has(ctx)) return noiseCache.get(ctx);
+        var len = Math.floor(ctx.sampleRate * 1.0);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var ch = buf.getChannelData(0);
+        var seed = 40588;
+        for (var i = 0; i < len; i += 1) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          ch[i] = (seed / 0xffffffff) * 2 - 1;
+        }
+        noiseCache.set(ctx, buf);
+        return buf;
+      }
+
+      function connectWithCrunch(ctx, dest, node, crunchAmount) {
+        if (crunchAmount > 0) {
+          var ws = ctx.createWaveShaper();
+          ws.curve = get12BitCurve(crunchAmount);
+          node.connect(ws);
+          ws.connect(dest);
+        } else {
+          node.connect(dest);
+        }
+      }
+
+      function scheduleNoiseBurst(ctx, dest, t, dur, filterType, freq, qVal, gainVal, crunch) {
+        var src = ctx.createBufferSource();
+        src.buffer = getNoiseBuffer(ctx);
+        var filt = ctx.createBiquadFilter();
+        filt.type = filterType;
+        filt.frequency.setValueAtTime(freq, t);
+        if (qVal) filt.Q.setValueAtTime(qVal, t);
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(Math.max(0.0001, gainVal), t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(filt);
+        filt.connect(g);
+        connectWithCrunch(ctx, dest, g, crunch || 0);
+        src.start(t);
+        src.stop(t + dur + 0.02);
+      }
+
+      function scheduleToneDrop(ctx, dest, t, oscType, fStart, fEnd, fDur, dur, gainVal, crunch) {
+        var osc = ctx.createOscillator();
+        osc.type = oscType;
+        osc.frequency.setValueAtTime(fStart, t);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, fEnd), t + fDur);
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(Math.max(0.0001, gainVal), t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g);
+        connectWithCrunch(ctx, dest, g, crunch || 0);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+
+      function scheduleChord(ctx, dest, t, freqs, dur, gainVal) {
+        var lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(1750, t);
+        lp.frequency.exponentialRampToValueAtTime(520, t + dur);
+        var master = ctx.createGain();
+        master.gain.setValueAtTime(0.001, t);
+        master.gain.linearRampToValueAtTime(gainVal, t + 0.02);
+        master.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        lp.connect(master);
+        connectWithCrunch(ctx, dest, master, 256);
+        freqs.forEach(function (hz) {
+          var o = ctx.createOscillator();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(hz, t);
+          o.connect(lp);
+          o.start(t);
+          o.stop(t + dur + 0.03);
+        });
+      }
+
+      function scheduleSynthPad(ctx, dest, padId, t) {
+        switch (padId) {
+          case "kick_crunch":
+            scheduleToneDrop(ctx, dest, t, "sine", 145, 44, 0.09, 0.28, 0.88, 128);
+            scheduleNoiseBurst(ctx, dest, t, 0.025, "bandpass", 1800, 1.5, 0.22, 128);
+            break;
+          case "kick_sub":
+            scheduleToneDrop(ctx, dest, t, "sine", 110, 43.65, 0.14, 0.36, 0.92, 0);
+            break;
+          case "kick_break":
+            scheduleToneDrop(ctx, dest, t, "triangle", 155, 50, 0.08, 0.26, 0.85, 96);
+            scheduleNoiseBurst(ctx, dest, t, 0.03, "lowpass", 1400, 0.7, 0.2, 96);
+            break;
+          case "snare_snap":
+            scheduleToneDrop(ctx, dest, t, "triangle", 205, 146.8, 0.05, 0.12, 0.48, 160);
+            scheduleNoiseBurst(ctx, dest, t, 0.21, "bandpass", 2200, 0.9, 0.65, 128);
+            break;
+          case "snare_rim":
+            scheduleToneDrop(ctx, dest, t, "square", 380, 175, 0.03, 0.08, 0.35, 160);
+            scheduleNoiseBurst(ctx, dest, t, 0.18, "highpass", 1800, 0.8, 0.55, 160);
+            break;
+          case "clap_stack":
+            scheduleNoiseBurst(ctx, dest, t, 0.035, "bandpass", 1250, 1.8, 0.55, 128);
+            scheduleNoiseBurst(ctx, dest, t + 0.011, 0.035, "bandpass", 1300, 1.8, 0.52, 128);
+            scheduleNoiseBurst(ctx, dest, t + 0.022, 0.22, "bandpass", 1150, 1.4, 0.6, 128);
+            break;
+          case "hat_closed":
+            scheduleNoiseBurst(ctx, dest, t, 0.068, "highpass", 7500, 1.1, 0.42, 128);
+            break;
+          case "hat_open":
+            scheduleNoiseBurst(ctx, dest, t, 0.26, "highpass", 6400, 1.0, 0.44, 128);
+            break;
+          case "perc_rim":
+            scheduleToneDrop(ctx, dest, t, "triangle", 760, 440, 0.025, 0.09, 0.5, 192);
+            break;
+          case "perc_shaker":
+            scheduleNoiseBurst(ctx, dest, t, 0.13, "bandpass", 5600, 2.2, 0.36, 128);
+            break;
+          case "perc_tom":
+            scheduleToneDrop(ctx, dest, t, "sine", 128, 64, 0.14, 0.3, 0.72, 160);
+            break;
+          case "perc_crash":
+            scheduleNoiseBurst(ctx, dest, t, 0.82, "highpass", 4600, 0.9, 0.48, 128);
+            break;
+          case "sub_a1":
+            scheduleToneDrop(ctx, dest, t, "triangle", 55.5, 55.0, 0.05, 0.65, 0.76, 0);
+            break;
+          case "sub_c2":
+            scheduleToneDrop(ctx, dest, t, "sawtooth", 66.2, 65.4, 0.05, 0.58, 0.52, 128);
+            break;
+          case "chord_fm9":
+            scheduleChord(ctx, dest, t, [174.61, 207.65, 261.63, 311.13, 392.00], 0.98, 0.45);
+            break;
+          case "chord_cm7":
+            scheduleChord(ctx, dest, t, [130.81, 155.56, 196.00, 233.08, 293.66], 0.98, 0.45);
+            break;
+          default:
+            break;
+        }
+      }
+
+      var pads = Array.from(document.querySelectorAll(".pad"));
+      var padById = {};
+      var padByKey = {};
+
+      function flashPad(padEl) {
+        if (!padEl) return;
+        padEl.classList.add("hit");
+        window.setTimeout(function () { padEl.classList.remove("hit"); }, 115);
+      }
+
+      function triggerPad(padId) {
+        var padEl = padById[padId];
+        if (padEl) flashPad(padEl);
+        var ctx = ensureLiveContext();
+        if (!ctx) return;
+        scheduleSynthPad(ctx, ctx.destination, padId, ctx.currentTime + 0.005);
+      }
+
+      pads.forEach(function (padEl) {
+        var padId = padEl.getAttribute("data-id") || "";
+        var hotkey = (padEl.getAttribute("data-key") || "").toUpperCase();
+        padById[padId] = padEl;
+        if (hotkey) padByKey[hotkey] = padId;
+        padEl.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          triggerPad(padId);
+        });
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.repeat) return;
+        var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        var k = (ev.key || "").toUpperCase();
+        if (padByKey[k]) {
+          triggerPad(padByKey[k]);
+        } else if (ev.code === "Space") {
+          ev.preventDefault();
+          if (deckToggleBtn) deckToggleBtn.click();
+        }
+      });
+
+      // --- 3. 16-Step Swing Sequencer + Pro Save/Load & Offline WAV Export ---
+      var SEQ_LANES = [
+        { id: "kick_crunch", label: "Crunch Kick" },
+        { id: "snare_snap", label: "Snap Snare" },
+        { id: "hat_closed", label: "Closed Hat" },
+        { id: "chord_fm9", label: "Rhodes Fm9" }
+      ];
+      var PRESETS = {
+        concrete: {
+          bpm: 90, swing: 62,
+          grid: {
+            kick_crunch: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0],
+            snare_snap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+            hat_closed:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+            chord_fm9:   [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          }
+        },
+        rhodes: {
+          bpm: 92, swing: 62,
+          grid: {
+            kick_crunch: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0],
+            snare_snap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+            hat_closed:  [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+            chord_fm9:   [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0]
+          }
+        },
+        midnight: {
+          bpm: 88, swing: 65,
+          grid: {
+            kick_crunch: [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0],
+            snare_snap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+            hat_closed:  [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1],
+            chord_fm9:   [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]
+          }
+        }
+      };
+
+      var seqRowsEl = document.getElementById("seqRows");
+      var seqPlayBtn = document.getElementById("seqPlayBtn");
+      var seqBpmInput = document.getElementById("seqBpm");
+      var seqSwingInput = document.getElementById("seqSwing");
+      var seqPresetSel = document.getElementById("seqPreset");
+      var seqClearBtn = document.getElementById("seqClearBtn");
+      var exportWavBtn = document.getElementById("exportWavBtn");
+      var patternNameInput = document.getElementById("patternNameInput");
+      var savePatternBtn = document.getElementById("savePatternBtn");
+      var savedPatternsSel = document.getElementById("savedPatternsSel");
+      var loadPatternBtn = document.getElementById("loadPatternBtn");
+      var deletePatternBtn = document.getElementById("deletePatternBtn");
+
+      var seqGrid = {};
+      var seqRunning = false;
+      var seqTimer = null;
+      var seqStep = 0;
+
+      function clonePreset(name) {
+        var p = PRESETS[name] || PRESETS.concrete;
+        if (seqBpmInput) seqBpmInput.value = String(p.bpm);
+        if (seqSwingInput) seqSwingInput.value = String(p.swing);
+        seqGrid = {};
+        SEQ_LANES.forEach(function (lane) { seqGrid[lane.id] = p.grid[lane.id].slice(); });
+      }
+
+      function renderSequencer() {
+        if (!seqRowsEl) return;
+        seqRowsEl.innerHTML = "";
+        SEQ_LANES.forEach(function (lane) {
+          var row = document.createElement("div");
+          row.className = "seq-row";
+          var label = document.createElement("div");
+          label.className = "seq-label";
+          label.textContent = lane.label;
+          row.appendChild(label);
+          for (var s = 0; s < 16; s += 1) {
+            (function (stepIdx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "step-cell" + (stepIdx % 4 === 0 ? " beat-start" : "") + (seqGrid[lane.id][stepIdx] ? " on" : "");
+              btn.setAttribute("data-lane", lane.id);
+              btn.setAttribute("data-step", String(stepIdx));
+              btn.addEventListener("click", function () {
+                seqGrid[lane.id][stepIdx] = seqGrid[lane.id][stepIdx] ? 0 : 1;
+                btn.classList.toggle("on", Boolean(seqGrid[lane.id][stepIdx]));
+              });
+              row.appendChild(btn);
+            })(s);
+          }
+          seqRowsEl.appendChild(row);
+        });
+      }
+
+      function highlightStep(activeStep) {
+        if (!seqRowsEl) return;
+        seqRowsEl.querySelectorAll(".step-cell").forEach(function (c) {
+          var s = parseInt(c.getAttribute("data-step") || "-1", 10);
+          c.classList.toggle("now", s === activeStep);
+        });
+      }
+
+      function stepDurationsMs() {
+        var bpm = Math.max(70, Math.min(130, parseFloat((seqBpmInput && seqBpmInput.value) || "90")));
+        var swingPct = Math.max(50, Math.min(72, parseFloat((seqSwingInput && seqSwingInput.value) || "62")));
+        var baseMs = (60000 / bpm) / 4;
+        var swingRatio = (swingPct - 50) / 50;
+        return {
+          bpm: bpm,
+          swingPct: swingPct,
+          evenMs: baseMs * (1 + swingRatio * 0.45),
+          oddMs: baseMs * (1 - swingRatio * 0.45)
+        };
+      }
+
+      function scheduleNextStep() {
+        if (!seqRunning) return;
+        var step = seqStep;
+        highlightStep(step);
+        SEQ_LANES.forEach(function (lane) {
+          if (seqGrid[lane.id][step]) triggerPad(lane.id);
+        });
+        var d = stepDurationsMs();
+        var delayMs = step % 2 === 0 ? d.evenMs : d.oddMs;
+        seqStep = (seqStep + 1) % 16;
+        seqTimer = window.setTimeout(scheduleNextStep, Math.max(45, delayMs));
+      }
+
+      if (seqPlayBtn) {
+        seqPlayBtn.addEventListener("click", function () {
+          if (seqRunning) {
+            seqRunning = false;
+            if (seqTimer) { window.clearTimeout(seqTimer); seqTimer = null; }
+            highlightStep(-1);
+            seqPlayBtn.textContent = "Start Sequencer";
+            seqPlayBtn.classList.remove("active");
+          } else {
+            seqRunning = true;
+            seqStep = 0;
+            seqPlayBtn.textContent = "Stop Sequencer";
+            seqPlayBtn.classList.add("active");
+            scheduleNextStep();
+          }
+        });
+      }
+      if (seqPresetSel) {
+        seqPresetSel.addEventListener("change", function () { clonePreset(seqPresetSel.value); renderSequencer(); });
+      }
+      if (seqClearBtn) {
+        seqClearBtn.addEventListener("click", function () {
+          SEQ_LANES.forEach(function (lane) { seqGrid[lane.id] = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; });
+          renderSequencer();
+        });
+      }
+
+      function encodeWav16(audioBuffer) {
+        var ch = audioBuffer.getChannelData(0);
+        var sr = audioBuffer.sampleRate;
+        var dataLen = ch.length * 2;
+        var buf = new ArrayBuffer(44 + dataLen);
+        var dv = new DataView(buf);
+        function writeStr(off, s) { for (var i = 0; i < s.length; i += 1) dv.setUint8(off + i, s.charCodeAt(i)); }
+        writeStr(0, "RIFF");
+        dv.setUint32(4, 36 + dataLen, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, 1, true);
+        dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * 2, true);
+        dv.setUint16(32, 2, true);
+        dv.setUint16(34, 16, true);
+        writeStr(36, "data");
+        dv.setUint32(40, dataLen, true);
+        var offset = 44;
+        for (var i = 0; i < ch.length; i += 1) {
+          var sample = Math.max(-1, Math.min(1, ch[i]));
+          dv.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+          offset += 2;
+        }
+        return new Blob([buf], { type: "audio/wav" });
+      }
+
+      if (exportWavBtn) {
+        exportWavBtn.addEventListener("click", function () {
+          if (!isPro()) {
+            openProUpgrade("2-bar 16-bit .WAV beat export unlocks in SP-1200 Studio Pro.");
+            return;
+          }
+          var OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          if (!OffCtx) return showToast("OfflineAudioContext unavailable in this browser.");
+          var d = stepDurationsMs();
+          var sr = 44100;
+          var totalSec = ((8 * d.evenMs + 8 * d.oddMs) * 2) / 1000 + 0.9;
+          var offCtx = new OffCtx(1, Math.ceil(totalSec * sr), sr);
+          var masterGain = offCtx.createGain();
+          masterGain.gain.setValueAtTime(0.75, 0);
+          masterGain.connect(offCtx.destination);
+          var tSec = 0.02;
+          for (var bar = 0; bar < 2; bar += 1) {
+            for (var s = 0; s < 16; s += 1) {
+              SEQ_LANES.forEach(function (lane) {
+                if (seqGrid[lane.id][s]) scheduleSynthPad(offCtx, masterGain, lane.id, tSec);
+              });
+              tSec += (s % 2 === 0 ? d.evenMs : d.oddMs) / 1000;
+            }
+          }
+          offCtx.startRendering().then(function (rendered) {
+            var blob = encodeWav16(rendered);
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "Bubba_SP1200_Beat_" + Math.round(d.bpm) + "BPM.wav";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast("Exported 2-bar 16-bit WAV beat!");
+          }).catch(function () {
+            showToast("WAV export failed in browser.");
+          });
+        });
+      }
+
+      // Custom Pattern Save/Load (Pro)
+      function loadSavedPatternsMap() {
+        try {
+          var raw = localStorage.getItem(PATTERN_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_err) {
+          return {};
+        }
+      }
+
+      function populateSavedPatternsSelect() {
+        if (!savedPatternsSel) return;
+        var map = loadSavedPatternsMap();
+        savedPatternsSel.innerHTML = '<option value="">-- Saved Custom Patterns --</option>';
+        Object.keys(map).sort().forEach(function (name) {
+          var opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name + " (" + map[name].bpm + " BPM)";
+          savedPatternsSel.appendChild(opt);
+        });
+      }
+
+      if (savePatternBtn) {
+        savePatternBtn.addEventListener("click", function () {
+          if (!isPro()) {
+            openProUpgrade("Saving custom SP-1200 beat patterns unlocks in Pro Edition.");
+            return;
+          }
+          var name = (patternNameInput && patternNameInput.value || "").trim() || ("Pattern " + new Date().toISOString().slice(11, 19));
+          var map = loadSavedPatternsMap();
+          map[name] = {
+            bpm: parseFloat((seqBpmInput && seqBpmInput.value) || "90"),
+            swing: parseFloat((seqSwingInput && seqSwingInput.value) || "62"),
+            grid: JSON.parse(JSON.stringify(seqGrid))
+          };
+          try { localStorage.setItem(PATTERN_STORAGE_KEY, JSON.stringify(map)); } catch (_err) {}
+          populateSavedPatternsSelect();
+          if (savedPatternsSel) savedPatternsSel.value = name;
+          showToast("Saved pattern: " + name);
+        });
+      }
+      if (loadPatternBtn) {
+        loadPatternBtn.addEventListener("click", function () {
+          if (!isPro()) {
+            openProUpgrade("Loading saved custom patterns unlocks in Pro Edition.");
+            return;
+          }
+          var name = savedPatternsSel ? savedPatternsSel.value : "";
+          var map = loadSavedPatternsMap();
+          if (!name || !map[name]) return showToast("Select a saved pattern first.");
+          if (seqBpmInput) seqBpmInput.value = String(map[name].bpm || 90);
+          if (seqSwingInput) seqSwingInput.value = String(map[name].swing || 62);
+          seqGrid = JSON.parse(JSON.stringify(map[name].grid));
+          renderSequencer();
+          showToast("Loaded pattern: " + name);
+        });
+      }
+      if (deletePatternBtn) {
+        deletePatternBtn.addEventListener("click", function () {
+          if (!isPro()) {
+            openProUpgrade("Managing custom patterns unlocks in Pro Edition.");
+            return;
+          }
+          var name = savedPatternsSel ? savedPatternsSel.value : "";
+          var map = loadSavedPatternsMap();
+          if (!name || !map[name]) return showToast("Select a pattern to delete.");
+          delete map[name];
+          try { localStorage.setItem(PATTERN_STORAGE_KEY, JSON.stringify(map)); } catch (_err) {}
+          populateSavedPatternsSelect();
+          showToast("Deleted pattern: " + name);
+        });
+      }
+
+      // License & PWA Controls
+      var unlockProBtn = document.getElementById("unlockProBtn");
+      if (unlockProBtn) unlockProBtn.addEventListener("click", function () { openProUpgrade(); });
+      document.querySelectorAll("[data-open-upgrade]").forEach(function (el) {
+        el.addEventListener("click", function () { openProUpgrade(); });
+      });
+      var printLicenseBtn = document.getElementById("printLicenseBtn");
+      if (printLicenseBtn) {
+        printLicenseBtn.addEventListener("click", function () {
+          if (!isPro()) return openProUpgrade("Commercial Sync License Certificate unlocks in Pro Edition.");
+          window.print();
+        });
+      }
+
+      var deferredInstall = null;
+      var installBtn = document.getElementById("installPwaBtn");
+      window.addEventListener("beforeinstallprompt", function (ev) {
+        ev.preventDefault();
+        deferredInstall = ev;
+        if (installBtn) installBtn.style.display = "inline-flex";
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (!deferredInstall) return;
+          deferredInstall.prompt();
+          deferredInstall = null;
+          installBtn.style.display = "none";
+        });
+      }
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+
+      clonePreset("concrete");
+      renderSequencer();
+      populateSavedPatternsSelect();
+      if (window.BubbaProLicense) {
+        window.BubbaProLicense.handleLaunchParams({
+          product: "beats",
+          title: "Bubba's Beats SP-1200 Studio Pro",
+          onUnlock: function () { refreshProUi(); },
+          onDeactivate: function () { refreshProUi(); }
+        });
+      }
+      refreshProUi();
+    })();
+  </script>
+</body>
+</html>

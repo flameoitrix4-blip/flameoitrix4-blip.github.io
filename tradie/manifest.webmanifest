@@ -1,0 +1,18 @@
+{
+  "name": "Aussie Tradie GST & NDIS App",
+  "short_name": "Tradie GST",
+  "description": "Free 1/11th GST & 33/33/33 calculator, NDIS invoice preview, Bank CSV scanner & flyer builder.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#059669",
+  "background_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

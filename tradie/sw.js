@@ -1,0 +1,51 @@
+"use strict";
+
+var CACHE_NAME = "bubba-tradie-v6-1";
+var ASSETS = [
+  "./",
+  "./index.html",
+  "./pro_license.js",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
+
+self.addEventListener("install", function (ev) {
+  ev.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(ASSETS);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener("activate", function (ev) {
+  ev.waitUntil(
+    caches.keys().then(function (names) {
+      return Promise.all(
+        names.filter(function (n) { return n !== CACHE_NAME; }).map(function (n) {
+          return caches.delete(n);
+        })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (ev) {
+  if (ev.request.method !== "GET") return;
+  ev.respondWith(
+    caches.match(ev.request).then(function (cached) {
+      return cached || fetch(ev.request).then(function (resp) {
+        if (resp && resp.status === 200 && resp.type === "basic") {
+          var copy = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(ev.request, copy);
+          });
+        }
+        return resp;
+      });
+    })
+  );
+});
