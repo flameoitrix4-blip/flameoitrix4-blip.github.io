@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flameoitrix4-blip.github.io/sitemap.xml

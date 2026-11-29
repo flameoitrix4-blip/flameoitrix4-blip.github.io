@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#059669" />
 <title>Aussie Tradie GST, NDIS &amp; Operations App — Free + Pro</title>
+<meta name="description" content="Free offline Australian 1/11th GST calculator, 33.3/33.3/33.4 split, NDIS 04_049_0104_1_1 invoice preview, Bank CSV scanner & printable tradie flyer." />
+<link rel="canonical" href="https://flameoitrix4-blip.github.io/tradie/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bubba's Backyard" />
+<meta property="og:title" content="Aussie Tradie GST &amp; NDIS App — Free Offline PWA + Android APK" />
+<meta property="og:description" content="Calculate ATO 1/11th GST & 33.3/33.3/33.4 buckets offline free. Unlock Pro for watermark-free NDIS/ATO PDFs & bank CSV scans." />
+<meta property="og:url" content="https://flameoitrix4-blip.github.io/tradie/" />
+<meta property="og:image" content="https://flameoitrix4-blip.github.io/assets/og-tradie.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Aussie Tradie GST &amp; NDIS App — Free Offline Tool" />
+<meta name="twitter:description" content="Free 1/11th GST & 33/33/33 split calculator, flyer maker & NDIS invoice preview. Zero tracking." />
+<meta name="twitter:image" content="https://flameoitrix4-blip.github.io/assets/og-tradie.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Aussie Tradie GST, NDIS & Operations App",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web, Android",
+  "url": "https://flameoitrix4-blip.github.io/tradie/",
+  "image": "https://flameoitrix4-blip.github.io/assets/og-tradie.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD"
+  }
+}
+</script>
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <script src="./pro_license.js"></script>
@@ -502,6 +532,7 @@
         <span class="pill pill-blue" id="topProfilePill">Profile: YOUR BUSINESS NAME</span>
         <span class="pill pill-amber" id="licenseBadge">FREE EDITION</span>
         <button class="btn btn-sm" type="button" id="unlockProBtn" style="background:#f59e0b;color:#111827;">&#9889; Unlock Pro (A$29)</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="shareAppBtn">Share Free App</button>
         <button class="btn btn-secondary btn-sm" type="button" id="installPwaBtn" style="display:none;">Install App</button>
       </div>
     </header>
@@ -2304,6 +2335,23 @@
         deferredInstall.prompt();
         deferredInstall = null;
         installBtn.style.display = "none";
+      });
+    }
+    var shareBtn = byId("shareAppBtn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        var shareUrl = "https://flameoitrix4-blip.github.io/tradie/";
+        var shareText = "Free offline Aussie Tradie 1/11th GST, 33/33/33 split & NDIS invoice app (PWA + Android APK): " + shareUrl;
+        if (navigator.share) {
+          navigator.share({
+            title: "Aussie Tradie GST & NDIS App",
+            text: "Free offline Aussie Tradie 1/11th GST & NDIS calculator:",
+            url: shareUrl
+          }).catch(function () {});
+        } else {
+          copyText(shareText);
+          showToast("App link copied — share with a tradie mate!");
+        }
       });
     }
     if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {

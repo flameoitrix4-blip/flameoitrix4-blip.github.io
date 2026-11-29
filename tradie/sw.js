@@ -1,6 +1,6 @@
 "use strict";
 
-var CACHE_NAME = "bubba-tradie-v6-1";
+var CACHE_NAME = "bubba-tradie-v6-2";
 var ASSETS = [
   "./",
   "./index.html",
