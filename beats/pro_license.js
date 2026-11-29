@@ -12,8 +12,8 @@
   var PAYMENT_CONFIG = {
     "gumroadTradieUrl": "",
     "gumroadBeatsUrl": "",
-    "payId": "",
-    "contactEmail": "",
+    "payId": "bubbasbackyard@outlook.com",
+    "contactEmail": "bubbasbackyard@outlook.com",
     "tradiePriceAud": 29,
     "beatsPriceAud": 29,
     "bundlePriceAud": 49,
