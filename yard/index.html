@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <title>Bubba's Backyard — Raceview / Ipswich 4303 Instant Quote, Booking &amp; Tax Invoice</title>
+  <meta name="description" content="Instant fixed-price quote, booking, Direct Aussie PayID payment, and printable ATO Tax Invoice for Bubba's Backyard (ABN 41 562 706 269) in Raceview / Ipswich QLD 4303." />
+  <meta name="theme-color" content="#020617" />
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0b1326;
+      --card: #111c36;
+      --panel: #162340;
+      --border: #253659;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --danger: #fb7185;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.48;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background:
+        radial-gradient(640px 320px at 8% 0%, rgba(16, 185, 129, 0.12), transparent 65%),
+        radial-gradient(640px 320px at 92% 0%, rgba(245, 158, 11, 0.10), transparent 65%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald), var(--gold));
+      flex: 0 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+    }
+
+    .pill-gold {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--gold-soft);
+      color: #fde68a;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .pkg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pkg-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 58px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pkg-btn:hover,
+    .pkg-btn.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .pkg-price {
+      font-family: var(--mono);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .pkg-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #060d1f;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .check-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: #059669;
+      color: #042f1e;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: #d97706;
+      color: #111827;
+    }
+
+    .btn-cyan {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--cyan);
+      color: #a5f3fc;
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.72;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .status-note strong {
+      color: var(--gold-bright);
+    }
+
+    .invoice-paper {
+      background: #0a1224;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .inv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inv-meta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 0.88rem;
+    }
+
+    .inv-table th,
+    .inv-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .inv-table th:last-child,
+    .inv-table td:last-child {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .totals {
+      display: grid;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+    }
+
+    .tot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tot-row.grand {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .paybox {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed #475569;
+      background: #050b18;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--emerald);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .grid-main {
+        display: block !important;
+      }
+      .card, .invoice-paper, .paybox {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .inv-meta, .muted-print {
+        color: #475569 !important;
+      }
+      .tot-row.grand {
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Bubba's Backyard · Raceview &amp; Ipswich 4303</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill">ABN 41 562 706 269</span>
+        <a class="btn" style="min-height:44px;padding:8px 12px;font-size:0.82rem;" href="../">&larr; Back to Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <span class="pill">INSTANT QUOTE + PAYID + TAX INVOICE</span>
+        <span class="pill pill-gold" id="railStatusPill">INSTANT AUSSIE PAYID · 0% FEE</span>
+      </div>
+      <h1>Book Local Lawn, Acreage &amp; Bond Cleanups (QLD 4303)</h1>
+      <p>Select a fixed-rate service or enter a custom quote, book in one tap via SMS or Email, pay via 0% fee Aussie PayID, and print/save your compliant ATO Tax Invoice right away.</p>
+    </section>
+
+    <div class="grid-main">
+      <section class="card no-print" aria-label="Service Quote Builder">
+        <h2 class="card-title">
+          <span>1. Choose Service &amp; Enter Details</span>
+          <button type="button" class="chip-btn" id="newRefBtn" style="min-height:44px;">New Ref</button>
+        </h2>
+
+        <div class="pkg-grid" role="group" aria-label="Service Packages">
+          <button type="button" class="pkg-btn active" data-pkg="street" data-amount="95.00" data-label="Street-Cluster Mow, Edge & Blow">
+            <span class="pkg-top"><span>Street-Cluster Mow</span><span class="pkg-price">$95.00</span></span>
+            <span class="pkg-desc">Mow, whipper-snipper edges &amp; blower clean (4303 street run)</span>
+          </button>
+          <button type="button" class="pkg-btn" data-pkg="acreage" data-amount="220.00" data-label="Acreage / Corner-Lot Slash + Green Waste">
+            <span class="pkg-top"><span>Acreage / Green Waste</span><span class="pkg-price">$220.00</span></span>
+            <span class="pkg-desc">Heavy corner block / slash + trailer green waste haul</span>
+          </button>
+          <button type="button" class="pkg-btn" data-pkg="bond" data-amount="385.00" data-label="Real Estate Bond / Pre-Sale Yard Overhaul">
+            <span class="pkg-top"><span>Bond / Vacate Overhaul</span><span class="pkg-price">$385.00</span></span>
+            <span class="pkg-desc">48h vacate turnaround, weeding, trim &amp; before/after photos</span>
+          </button>
+          <button type="button" class="pkg-btn" data-pkg="custom" data-amount="" data-label="Custom Yard / Commercial Quote">
+            <span class="pkg-top"><span>Custom Quote</span><span class="pkg-price">$20–$25k</span></span>
+            <span class="pkg-desc">Enter your agreed fixed quote amount below</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="quoteAmount">Amount AUD (inc. GST if checked)</label>
+            <input id="quoteAmount" type="number" min="20" max="25000" step="0.01" value="95.00" inputmode="decimal" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label for="gstToggle">Tax Mode</label>
+            <label class="check-row" for="gstToggle">
+              <input id="gstToggle" type="checkbox" checked />
+              <span>GST Registered (1/11th AUD)</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="clientName">Client / Agency Name</label>
+            <input id="clientName" type="text" maxlength="120" placeholder="e.g. Sarah T. / Ipswich Rentals" />
+          </div>
+          <div class="field">
+            <label for="clientAddress">Street Address &amp; Suburb</label>
+            <input id="clientAddress" type="text" maxlength="160" placeholder="e.g. 14 Acacia St, Raceview QLD 4303" />
+          </div>
+
+          <div class="field full">
+            <label for="preferredTime">Preferred Day / Window</label>
+            <input id="preferredTime" type="text" maxlength="100" placeholder="This Week — Morning / 48h Urgent" />
+            <div class="chips" role="group" aria-label="Quick Time Slots">
+              <button type="button" class="chip-btn" data-slot="Tomorrow Morning (7am-11am)">Morning</button>
+              <button type="button" class="chip-btn" data-slot="Midday Slot (11am-2pm)">Midday</button>
+              <button type="button" class="chip-btn" data-slot="Afternoon Slot (2pm-5pm)">Afternoon</button>
+              <button type="button" class="chip-btn" data-slot="Urgent 48h Vacate / Bond Turnaround">Urgent 48h</button>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="yardNotes">Yard Notes / Access / Green Waste</label>
+            <textarea id="yardNotes" maxlength="500" placeholder="Front + back mow, whipper-snipper borders, blow paths clear. Side gate access unlocked."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Tax Invoice and Payment">
+        <h2 class="card-title no-print">
+          <span>2. Pay &amp; Send Booking / Invoice</span>
+          <span class="pill" id="invRefBadge">BB-4303</span>
+        </h2>
+
+        <div class="invoice-paper" id="invoicePaper">
+          <div class="inv-head">
+            <div>
+              <div style="font-weight:900;font-size:1.08rem;" id="invDocTitle">TAX INVOICE / QUOTE</div>
+              <div style="font-size:0.84rem;" id="invBizLine">Bubba's Backyard · ABN 41 562 706 269</div>
+              <div class="muted-print" style="font-size:0.78rem;color:var(--muted);" id="invAreaLine">Raceview / Flinders View / Ipswich QLD 4303</div>
+            </div>
+            <div class="inv-meta">
+              <div>Ref: <strong id="invRefText">-</strong></div>
+              <div>Date: <span id="invDateText">-</span></div>
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem;display:grid;gap:3px;margin-bottom:10px;">
+            <div><strong>Bill To / Client:</strong> <span id="invClientText">Raceview / Ipswich Homeowner</span></div>
+            <div><strong>Service Site:</strong> <span id="invAddressText">Raceview QLD 4303</span></div>
+            <div><strong>Window:</strong> <span id="invTimeText">Flexible / Next Available Slot</span></div>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Amount (AUD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="font-weight:700;" id="invPkgTitle">Street-Cluster Mow, Edge &amp; Blow</div>
+                  <div class="muted-print" style="font-size:0.78rem;color:var(--muted);" id="invNotesText">Standard fixed-rate yard service.</div>
+                </td>
+                <td id="invGrossCell">$95.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="totals">
+            <div class="tot-row"><span>Subtotal (Ex-GST)</span><span id="outExGst">$86.36</span></div>
+            <div class="tot-row"><span id="outGstLabel">GST (1/11th AUD)</span><span id="outGst">$8.64</span></div>
+            <div class="tot-row grand"><span>Total Due (AUD)</span><span id="outTotal">$95.00</span></div>
+          </div>
+
+          <div class="paybox" id="payBoxText">
+            PayID (0% Fee): bubbasbackyard@outlook.com<br />
+            Reference: BB-4303<br />
+            Amount: $95.00 AUD
+          </div>
+        </div>
+
+        <div class="btn-row no-print">
+          <a class="btn btn-primary" id="yardStripeBtn" data-cta="yard-stripe" href="#payBoxText" style="display:none;">Pay Deposit / Invoice via Card (Stripe)</a>
+          <div class="status-note" id="stripeStateNote" style="display:none;">
+            Instant Card, Apple Pay &amp; Google Pay checkout is <strong>LIVE</strong>, or use 0% fee Aussie PayID below.
+          </div>
+          <button type="button" class="btn btn-primary" id="copyPayIdBtn">Copy PayID &amp; Exact Reference</button>
+          <a class="btn btn-gold" id="sendSmsBtn" href="#" style="display:none;">Send Booking SMS</a>
+          <a class="btn btn-cyan" id="sendEmailBtn" href="mailto:bubbasbackyard@outlook.com">Send Booking Request via Email</a>
+          <button type="button" class="btn" id="printInvoiceBtn">Print / Save ATO Tax Invoice PDF</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* YARD_PAYMENT_CONFIG_START */
+    var YARD_PAYMENT_CONFIG = {
+      "stripeYardUrl": "",
+      "payId": "bubbasbackyard@outlook.com",
+      "contactEmail": "bubbasbackyard@outlook.com",
+      "contactPhone": "0434 601 125",
+      "abn": "41 562 706 269",
+      "businessName": "Bubba's Backyard",
+      "serviceArea": "Raceview / Flinders View / Ipswich QLD 4303"
+    };
+    /* YARD_PAYMENT_CONFIG_END */
+
+    (function (root) {
+      "use strict";
+
+      var STORAGE_KEY = "bubba_yard_booking_v1";
+
+      function safeGetStorage(key) {
+        try {
+          return root.localStorage ? root.localStorage.getItem(key) : null;
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          if (root.localStorage) root.localStorage.setItem(key, value);
+        } catch (_e) {
+          // Ignore storage quota or restricted WebView failures
+        }
+      }
+
+      function escHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isHttpsUrl(url) {
+        return typeof url === "string" && /^https:\/\/[^\s]+$/i.test(url.trim());
+      }
+
+      function formatAud(cents) {
+        return "$" + (cents / 100).toFixed(2);
+      }
+
+      function computeYardGst(grossAud, gstRegistered) {
+        var parsed = parseFloat(grossAud);
+        var clamped = Number.isFinite(parsed) ? Math.min(25000, Math.max(0, parsed)) : 0;
+        var grossCents = Math.round(clamped * 100);
+        var gstCents = gstRegistered ? Math.round(grossCents / 11) : 0;
+        var exGstCents = grossCents - gstCents;
+        var opCents = Math.round(exGstCents * 0.333);
+        var drawCents = Math.round(exGstCents * 0.333);
+        var resCents = exGstCents - opCents - drawCents;
+        return {
+          grossCents: grossCents,
+          gstCents: gstCents,
+          exGstCents: exGstCents,
+          opCents: opCents,
+          drawCents: drawCents,
+          resCents: resCents
+        };
+      }
+
+      function makeBookingRef(dateObj) {
+        var d = dateObj || new Date();
+        var yyyy = String(d.getFullYear());
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        var dd = String(d.getDate()).padStart(2, "0");
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var suffix = "";
+        for (var i = 0; i < 4; i += 1) {
+          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return "BB-4303-" + yyyy + mm + dd + "-" + suffix;
+      }
+
+      function getConfig() {
+        var cfg = {};
+        for (var k in YARD_PAYMENT_CONFIG) {
+          if (Object.prototype.hasOwnProperty.call(YARD_PAYMENT_CONFIG, k)) {
+            cfg[k] = YARD_PAYMENT_CONFIG[k];
+          }
+        }
+        if (root.BUBBA_YARD_CONFIG_OVERRIDE && typeof root.BUBBA_YARD_CONFIG_OVERRIDE === "object") {
+          for (var ok in root.BUBBA_YARD_CONFIG_OVERRIDE) {
+            if (Object.prototype.hasOwnProperty.call(root.BUBBA_YARD_CONFIG_OVERRIDE, ok)) {
+              cfg[ok] = root.BUBBA_YARD_CONFIG_OVERRIDE[ok];
+            }
+          }
+        }
+        return cfg;
+      }
+
+      function showToast(msg) {
+        if (typeof document === "undefined") return;
+        var toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        root.clearTimeout(showToast._timer);
+        showToast._timer = root.setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Promise.resolve(Boolean(ok));
+        } catch (_e) {
+          return Promise.resolve(false);
+        }
+      }
+
+      function initYardApp() {
+        if (typeof document === "undefined") return;
+        var cfg = getConfig();
+        var activePkgLabel = "Street-Cluster Mow, Edge & Blow";
+        var saved = {};
+        try {
+          var raw = safeGetStorage(STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw) || {};
+        } catch (_e) {
+          saved = {};
+        }
+        var currentRef = (typeof saved.ref === "string" && /^BB-4303-\d{8}-[A-Z0-9]{4}$/.test(saved.ref))
+          ? saved.ref
+          : makeBookingRef(new Date());
+
+        var quoteAmountEl = document.getElementById("quoteAmount");
+        var gstToggleEl = document.getElementById("gstToggle");
+        var clientNameEl = document.getElementById("clientName");
+        var clientAddrEl = document.getElementById("clientAddress");
+        var prefTimeEl = document.getElementById("preferredTime");
+        var yardNotesEl = document.getElementById("yardNotes");
+        var pkgBtns = Array.from(document.querySelectorAll(".pkg-btn"));
+        var slotBtns = Array.from(document.querySelectorAll("[data-slot]"));
+
+        if (saved.clientName) clientNameEl.value = saved.clientName;
+        if (saved.clientAddress) clientAddrEl.value = saved.clientAddress;
+        if (saved.preferredTime) prefTimeEl.value = saved.preferredTime;
+        if (saved.yardNotes) yardNotesEl.value = saved.yardNotes;
+        if (typeof saved.amount === "string" && saved.amount) quoteAmountEl.value = saved.amount;
+        if (typeof saved.gstRegistered === "boolean") gstToggleEl.checked = saved.gstRegistered;
+        if (saved.pkgLabel) activePkgLabel = saved.pkgLabel;
+
+        function buildSummaryData() {
+          var math = computeYardGst(quoteAmountEl.value, gstToggleEl.checked);
+          var client = (clientNameEl.value || "").trim() || "Raceview / Ipswich Homeowner";
+          var addr = (clientAddrEl.value || "").trim() || "Raceview QLD 4303";
+          var slot = (prefTimeEl.value || "").trim() || "Flexible / Next Available Slot";
+          var notes = (yardNotesEl.value || "").trim() || "Mow, crisp whipper-snipper edges, blower clean.";
+          return {
+            cfg: cfg,
+            ref: currentRef,
+            pkgLabel: activePkgLabel,
+            client: client,
+            address: addr,
+            slot: slot,
+            notes: notes,
+            gstRegistered: Boolean(gstToggleEl.checked),
+            math: math
+          };
+        }
+
+        function updateUi() {
+          var s = buildSummaryData();
+          safeSetStorage(STORAGE_KEY, JSON.stringify({
+            ref: s.ref,
+            pkgLabel: s.pkgLabel,
+            amount: quoteAmountEl.value,
+            gstRegistered: s.gstRegistered,
+            clientName: clientNameEl.value,
+            clientAddress: clientAddrEl.value,
+            preferredTime: prefTimeEl.value,
+            yardNotes: yardNotesEl.value
+          }));
+
+          var todayStr = new Date().toISOString().slice(0, 10);
+          document.getElementById("invDocTitle").textContent = s.gstRegistered ? "TAX INVOICE / QUOTE" : "INVOICE / QUOTE (NO GST)";
+          document.getElementById("invBizLine").textContent = s.cfg.businessName + " · ABN " + s.cfg.abn;
+          document.getElementById("invAreaLine").textContent = s.cfg.serviceArea;
+          document.getElementById("invRefBadge").textContent = s.ref;
+          document.getElementById("invRefText").textContent = s.ref;
+          document.getElementById("invDateText").textContent = todayStr;
+          document.getElementById("invClientText").innerHTML = escHtml(s.client);
+          document.getElementById("invAddressText").innerHTML = escHtml(s.address);
+          document.getElementById("invTimeText").innerHTML = escHtml(s.slot);
+          document.getElementById("invPkgTitle").innerHTML = escHtml(s.pkgLabel);
+          document.getElementById("invNotesText").innerHTML = escHtml(s.notes);
+          document.getElementById("invGrossCell").textContent = formatAud(s.math.grossCents);
+          document.getElementById("outExGst").textContent = formatAud(s.math.exGstCents);
+          document.getElementById("outGstLabel").textContent = s.gstRegistered ? "GST (1/11th AUD)" : "GST ($0.00 Not Registered)";
+          document.getElementById("outGst").textContent = formatAud(s.math.gstCents);
+          document.getElementById("outTotal").textContent = formatAud(s.math.grossCents);
+
+          document.getElementById("payBoxText").innerHTML =
+            "PayID (0% Fee): " + escHtml(s.cfg.payId) + "<br>" +
+            "Business: " + escHtml(s.cfg.businessName) + " (ABN " + escHtml(s.cfg.abn) + ")<br>" +
+            "Reference: <strong>" + escHtml(s.ref) + "</strong><br>" +
+            "Amount Due: <strong>" + escHtml(formatAud(s.math.grossCents)) + " AUD</strong>";
+
+          var stripeBtn = document.getElementById("yardStripeBtn");
+          var stripeNote = document.getElementById("stripeStateNote");
+          var railPill = document.getElementById("railStatusPill");
+          if (isHttpsUrl(s.cfg.stripeYardUrl)) {
+            stripeBtn.style.display = "inline-flex";
+            stripeNote.style.display = "block";
+            stripeBtn.setAttribute("href", s.cfg.stripeYardUrl.trim());
+            stripeBtn.setAttribute("target", "_blank");
+            stripeBtn.setAttribute("rel", "noopener noreferrer");
+            stripeBtn.removeAttribute("aria-disabled");
+            stripeBtn.textContent = "Pay " + formatAud(s.math.grossCents) + " via Card / Apple Pay (Stripe)";
+            stripeNote.innerHTML = "Instant Card, Apple Pay &amp; Google Pay checkout is <strong>LIVE</strong>, or use 0% fee Aussie PayID below.";
+            railPill.textContent = "STRIPE CARD + PAYID LIVE";
+          } else {
+            stripeBtn.style.display = "none";
+            stripeNote.style.display = "none";
+            stripeBtn.setAttribute("href", "#payBoxText");
+            stripeBtn.removeAttribute("target");
+            stripeBtn.setAttribute("aria-disabled", "true");
+            railPill.textContent = "INSTANT AUSSIE PAYID · 0% FEE";
+          }
+
+          var bodyLines = [
+            "Hi " + s.cfg.businessName + ",",
+            "",
+            "Booking / Quote Reference: " + s.ref,
+            "Package: " + s.pkgLabel,
+            "Quote Total: " + formatAud(s.math.grossCents) + " AUD" + (s.gstRegistered ? " (inc. " + formatAud(s.math.gstCents) + " GST)" : " (No GST)"),
+            "Client: " + s.client,
+            "Address: " + s.address,
+            "Preferred Slot: " + s.slot,
+            "Yard Notes: " + s.notes,
+            "",
+            "PayID (" + s.cfg.payId + ") Ref: " + s.ref
+          ].join("\n");
+
+          var emailSubject = "Yard Booking " + s.ref + " — " + s.address + " (" + formatAud(s.math.grossCents) + ")";
+          var emailBtn = document.getElementById("sendEmailBtn");
+          emailBtn.setAttribute("href", "mailto:" + encodeURIComponent(s.cfg.contactEmail) + "?subject=" + encodeURIComponent(emailSubject) + "&body=" + encodeURIComponent(bodyLines));
+
+          var smsBtn = document.getElementById("sendSmsBtn");
+          var cleanPhone = typeof s.cfg.contactPhone === "string" ? s.cfg.contactPhone.replace(/[^+\d]/g, "") : "";
+          if (cleanPhone) {
+            smsBtn.style.display = "inline-flex";
+            smsBtn.setAttribute("href", "sms:" + cleanPhone + "?body=" + encodeURIComponent(bodyLines));
+            smsBtn.textContent = "Send Booking SMS (" + s.cfg.contactPhone + ")";
+          } else {
+            smsBtn.style.display = "none";
+          }
+        }
+
+        pkgBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            pkgBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            activePkgLabel = btn.getAttribute("data-label") || activePkgLabel;
+            var amt = btn.getAttribute("data-amount");
+            if (amt) {
+              quoteAmountEl.value = amt;
+            } else {
+              quoteAmountEl.focus();
+            }
+            updateUi();
+          });
+        });
+
+        slotBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            slotBtns.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            prefTimeEl.value = btn.getAttribute("data-slot") || "";
+            updateUi();
+          });
+        });
+
+        [quoteAmountEl, clientNameEl, clientAddrEl, prefTimeEl, yardNotesEl].forEach(function (el) {
+          el.addEventListener("input", updateUi);
+        });
+        gstToggleEl.addEventListener("change", updateUi);
+
+        document.getElementById("newRefBtn").addEventListener("click", function () {
+          currentRef = makeBookingRef(new Date());
+          updateUi();
+          showToast("Generated ref " + currentRef);
+        });
+
+        document.getElementById("copyPayIdBtn").addEventListener("click", function () {
+          var s = buildSummaryData();
+          var txt = [
+            "PayID: " + s.cfg.payId,
+            "Business: " + s.cfg.businessName + " (ABN " + s.cfg.abn + ")",
+            "Amount: " + formatAud(s.math.grossCents) + " AUD",
+            "Reference: " + s.ref,
+            "Address: " + s.address
+          ].join("\n");
+          copyText(txt).then(function (ok) {
+            showToast(ok ? ("Copied PayID & ref " + s.ref) : ("PayID: " + s.cfg.payId + " · Ref: " + s.ref));
+          });
+        });
+
+        document.getElementById("yardStripeBtn").addEventListener("click", function (ev) {
+          var s = buildSummaryData();
+          if (!isHttpsUrl(s.cfg.stripeYardUrl)) {
+            ev.preventDefault();
+            showToast("Card link not wired yet — use PayID " + s.cfg.payId + " (ref " + s.ref + ")");
+          }
+        });
+
+        document.getElementById("printInvoiceBtn").addEventListener("click", function () {
+          if (typeof root.print === "function") {
+            root.print();
+          }
+        });
+
+        updateUi();
+      }
+
+      var api = {
+        escHtml: escHtml,
+        isHttpsUrl: isHttpsUrl,
+        formatAud: formatAud,
+        computeYardGst: computeYardGst,
+        makeBookingRef: makeBookingRef,
+        getConfig: getConfig
+      };
+      root.BubbaYardQuote = api;
+
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = api;
+      } else if (typeof document !== "undefined") {
+        initYardApp();
+      }
+    })(typeof window !== "undefined" ? window : globalThis);
+  </script>
+</body>
+</html>

@@ -12,8 +12,13 @@
   var PAYMENT_CONFIG = {
     "gumroadTradieUrl": "",
     "gumroadBeatsUrl": "",
+    "stripeTradieUrl": "",
+    "stripeBeatsUrl": "",
+    "stripeBundleUrl": "",
+    "stripeYardUrl": "",
     "payId": "bubbasbackyard@outlook.com",
     "contactEmail": "bubbasbackyard@outlook.com",
+    "contactPhone": "0434 601 125",
     "tradiePriceAud": 29,
     "beatsPriceAud": 29,
     "bundlePriceAud": 49,
@@ -474,8 +479,15 @@
     var cfg = getConfig();
     var priceAud = product === "beats" ? cfg.beatsPriceAud : cfg.tradiePriceAud;
     var prodLabel = activeOpts.title || (product === "beats" ? "Bubba's Beats SP-1200 Studio Pro" : "Aussie Tradie GST & NDIS Pro");
+    var isHttpsUrl = function (u) {
+      return typeof u === "string" && /^https:\/\/[^\s]+$/i.test(u.trim());
+    };
+    var stripeUrl = product === "beats" ? cfg.stripeBeatsUrl : cfg.stripeTradieUrl;
+    var bundleUrl = cfg.stripeBundleUrl;
     var gumroadUrl = product === "beats" ? cfg.gumroadBeatsUrl : cfg.gumroadTradieUrl;
-    var hasGumroad = typeof gumroadUrl === "string" && /^https:\/\/[^\s]+$/i.test(gumroadUrl);
+    var hasStripe = isHttpsUrl(stripeUrl);
+    var hasBundle = isHttpsUrl(bundleUrl);
+    var hasGumroad = isHttpsUrl(gumroadUrl);
     var payRef = getOrCreatePayRef(product);
     var status = getStatus(product);
 
@@ -510,9 +522,25 @@
       ? ("PayID: " + cfg.payId)
       : ("ABN " + cfg.abn + " (Configure PayID or send payment receipt below for instant key)");
 
-    var gumroadHtml = hasGumroad
-      ? '<a class="bp-btn amber" href="' + escHtml(gumroadUrl) + '" target="_blank" rel="noopener">Checkout on Gumroad — A$' + escHtml(priceAud) + '</a>'
-      : '<div class="bp-note">Card / Apple Pay / PayPal link is being linked — use <strong>Direct Aussie PayID</strong> below or enter an existing Pro Key to unlock immediately.</div>';
+    var cardButtons = [];
+    if (hasStripe) {
+      cardButtons.push('<a class="bp-btn primary" href="' + escHtml(stripeUrl.trim()) + '" target="_blank" rel="noopener">Pay by Card / Apple Pay (Stripe) &mdash; A$' + escHtml(priceAud) + '</a>');
+    }
+    if (hasBundle) {
+      cardButtons.push('<a class="bp-btn amber" href="' + escHtml(bundleUrl.trim()) + '" target="_blank" rel="noopener">All-Access Bundle (Both Apps) &mdash; A$' + escHtml(cfg.bundlePriceAud) + '</a>');
+    }
+    if (hasGumroad) {
+      cardButtons.push('<a class="bp-btn amber" href="' + escHtml(gumroadUrl.trim()) + '" target="_blank" rel="noopener">Checkout on Gumroad &mdash; A$' + escHtml(priceAud) + '</a>');
+    }
+    var hasCardCheckout = cardButtons.length > 0;
+    var cardSectionHtml = hasCardCheckout
+      ? ('<div class="bp-card">' +
+          '<h4><span>1. Instant Card / Apple Pay / Google Pay</span><span class="bp-tag">Global</span></h4>' +
+          '<div class="bp-row">' + cardButtons.join("") + '</div>' +
+        '</div>')
+      : "";
+    var payIdStepNum = hasCardCheckout ? "2" : "1";
+    var keyStepNum = hasCardCheckout ? "3" : "2";
 
     var unlockBanner = status.unlocked && status.payload
       ? '<div class="bp-card" style="border-color:#10b981;background:rgba(16,185,129,.12);">' +
@@ -533,12 +561,9 @@
         '</div>' +
         unlockBanner +
         '<ul class="bp-feats">' + feats.map(function (f) { return "<li>&#10003; " + escHtml(f) + "</li>"; }).join("") + '</ul>' +
+        cardSectionHtml +
         '<div class="bp-card">' +
-          '<h4><span>1. Instant Card / Apple Pay / PayPal (Gumroad)</span><span class="bp-tag">Global</span></h4>' +
-          gumroadHtml +
-        '</div>' +
-        '<div class="bp-card">' +
-          '<h4><span>2. Direct Aussie PayID (Instant Bank Transfer)</span><span class="bp-tag zero">0% Fee</span></h4>' +
+          '<h4><span>' + payIdStepNum + '. Direct Aussie PayID (Instant Bank Transfer)</span><span class="bp-tag zero">0% Fee</span></h4>' +
           '<div class="bp-refbox">' +
             'Business: ' + escHtml(cfg.businessName) + ' (ABN ' + escHtml(cfg.abn) + ')<br>' +
             escHtml(payIdText) + '<br>' +
@@ -552,7 +577,7 @@
           '<div class="bp-status" id="bpPayFeedback"></div>' +
         '</div>' +
         '<div class="bp-card" style="margin-bottom:0;">' +
-          '<h4><span>3. Activate Offline Pro License Key</span><span class="bp-tag zero">ECDSA P-256</span></h4>' +
+          '<h4><span>' + keyStepNum + '. Activate Offline Pro License Key</span><span class="bp-tag zero">ECDSA P-256</span></h4>' +
           '<div class="bp-note">Paste your <code>BUBBA-PRO-...</code> license key below. Verified cryptographically inside your browser — zero tracking, zero subscriptions.</div>' +
           '<input class="bp-input" id="bpKeyInput" type="text" autocomplete="off" spellcheck="false" placeholder="BUBBA-PRO-..." value="' + escHtml(status.key || "") + '" />' +
           '<div class="bp-row">' +

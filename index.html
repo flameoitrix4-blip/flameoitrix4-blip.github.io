@@ -718,6 +718,7 @@
       </div>
       <div class="nav-links">
         <a href="#products">Products</a>
+        <a href="./yard/">Book Yard (4303)</a>
         <a href="#gst-calculator">1/11th GST Preview</a>
         <a href="#beat-previews">SP-1200 Audio Previews</a>
         <a href="#faq">FAQ</a>
@@ -735,6 +736,7 @@
       <div class="hero-actions">
         <a class="btn btn-gold" href="./tradie/">Launch Free Tradie App</a>
         <a class="btn btn-cyan" href="./beats/">Launch Free Beat Studio</a>
+        <a class="btn btn-ghost" href="./yard/">Book Ipswich 4303 Yard Service</a>
         <a class="btn btn-ghost" href="#products">Free Android APKs &amp; Pro Unlocks</a>
       </div>
     </header>
@@ -959,6 +961,10 @@
     // === GUMROAD LAUNCH LINKS: SWAP LIVE URLS HERE ===
     const GUMROAD_TRADIE_URL = "./tradie/#upgrade";
     const GUMROAD_BEATS_URL = "./beats/#upgrade";
+    // === STRIPE PAYMENT LINKS: WIRE VIA `wire-stripe` HERE ===
+    const STRIPE_TRADIE_URL = "";
+    const STRIPE_BEATS_URL = "";
+    const STRIPE_BUNDLE_URL = "";
 
     (function () {
       "use strict";
@@ -974,10 +980,15 @@
         }, 2600);
       }
 
-      // Wire all Buy / Upgrade CTAs to top-of-script config constants
+      // Wire all Buy / Upgrade CTAs to top-of-script config constants (preferring live Stripe link if set)
       function wireBuyLinks() {
         const tradieLinks = document.querySelectorAll('[data-cta="tradie"]');
         const beatsLinks = document.querySelectorAll('[data-cta="beats"]');
+        const isLiveUrl = function (u) {
+          return typeof u === "string" && /^https:\/\//i.test(u.trim());
+        };
+        const tradieTarget = isLiveUrl(STRIPE_TRADIE_URL) ? STRIPE_TRADIE_URL.trim() : GUMROAD_TRADIE_URL;
+        const beatsTarget = isLiveUrl(STRIPE_BEATS_URL) ? STRIPE_BEATS_URL.trim() : GUMROAD_BEATS_URL;
         const bind = function (nodes, targetUrl, label) {
           nodes.forEach(function (el) {
             el.setAttribute("href", targetUrl);
@@ -992,8 +1003,8 @@
             }
           });
         };
-        bind(tradieLinks, GUMROAD_TRADIE_URL, "Tradie Toolkit");
-        bind(beatsLinks, GUMROAD_BEATS_URL, "Bubba's Beats");
+        bind(tradieLinks, tradieTarget, "Tradie Toolkit");
+        bind(beatsLinks, beatsTarget, "Bubba's Beats");
       }
 
       // Cent-exact 1/11th GST + 33.3/33.3/33.4 Bucket Split Calculator
